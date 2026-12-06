@@ -115,7 +115,7 @@ let LOADING=0;function needMap(i,fn){const gs=mapGroups(i);if(gs.every(gReady)){
  const wp=paused;paused=true;loadWithBar(gs,'Loading '+MAPS[i].name+'…').then(()=>{LOADING=0;paused=wp;fn();prefetchFrom(i)})}
 function whiteOf(k){if(WIMG[k])return WIMG[k];const im=IMG[k],c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);return WIMG[k]=c}
 /* animation smoothness: per-key frame sequences, code breathing, squash/stretch hook (XF) */
-const SEQ={warden_walk:{f:[1,2,3,4]},pet_moth:{f:[0,1,2,1]},
+const SEQ={warden_walk:{f:[1,2,3,4]},pet_moth:{f:[0,1,2,1]},pet_sparrow:{f:[0,1,2,1]},
  shop:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:5,dur:.12,seed:3}},npc_wren:{f:[0],ev:{fr:1,lo:3,hi:5,dur:.6,seed:4}},ranger_idle:{f:[0],bob:1.5},pet_grimoire:{f:[0],bob:3,per:2.2},
  /* ev: an extra frame shown now and then: every lo..hi seconds for dur seconds (mage blink, Pip's wave) */
  mage_idle:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:4,dur:.16,seed:1}},npc_pets:{f:[0],ev:{fr:1,lo:4,hi:6,dur:1.3,seed:2,near:1}}};
@@ -178,7 +178,7 @@ const MAPS=[
    [4380,385,170],[4530,300,150],[4400,215,150],[4550,130,150],[4710,150,290],
    [4860,385,170],[5010,300,150],[4880,215,150],[5030,130,150],
    [5640,385,150],[5900,315,150],[6620,385,130],[6700,300,120],[6620,215,120],[6700,130,150]],
-  obj:[{k:'ship',art:'npc_wren',x:190,to:0,s:1,ly:-128,label:'The Starling · Captain Wren'},{k:'heal',art:RA('kettle')?'kettle':'',kettle:1,x:560,s:.7,fps:3,dy:4,ly:-176,steam:1,label:'Teakettle Boiler · heals'},{k:'ottilie',art:'npc_ottilie',x:830,s:1,fps:1/.6,ly:-104,label:'Ottilie Spanner · Shop'},{k:'lamp',x:6780,y:130,ly:-118,label:'Stormglass Lamp'}]}
+  obj:[{k:'ship',art:'npc_wren',x:190,to:0,s:1,ly:-128,label:'The Starling · Captain Wren'},{k:'heal',art:RA('kettle')?'kettle':'',kettle:1,x:560,s:1,fps:4,dy:4,ly:-176,steam:!RA('kettle'),label:'Teakettle Boiler · heals'},{k:'ottilie',art:'npc_ottilie',x:830,s:1,fps:1/.6,ly:-104,label:'Ottilie Spanner · Shop'},{k:'lamp',x:6780,y:130,ly:-118,label:'Stormglass Lamp'}]}
 ];
 /* REGION TEMPLATE: to add a region, push one entry to MAPS:
    {name, w (width), spawn (x), music:'field'|'night'|'boss'|'town', shop:{name,note,tiers:[t..],bulk},
@@ -862,7 +862,8 @@ function useLamp(){if(P.lamp){say([{t:'The Stormglass lamp burns bright. Far bel
  if(!colossusDone()){msg('The lamp is cold and dark. The storm engine that powered it has gone… walkabout.','#ffb0b0');return}
  P.lamp=1;qCheck();sfx('chest');shake=.3;save();scene('lamp',[{t:'You heave the big brass lever. The Stormglass lamp roars to life, and its beam cuts straight down through the clouds…'},{t:'Far, far below, something blinks. A giant yellow eye.'},{who:WREN,art:WA,t:"(over the voice-pipe) That's no seagull. We're going down there."}])}
 /* drawing: airship, lamp, monster overlays, gusts, code backgrounds and tiles */
-function drawAirship(x,y){const b=Math.round(Math.sin(T*1.6)*3);y+=b;ctx.save();
+function drawAirship(x,y){if(IMG.obj_starling&&IMG.obj_dock_fence){const b=Math.round(Math.sin(T*Math.PI)*2.5);fr('obj_dock_fence',0,x+129,FLOOR,1);fr('obj_starling',0,x,FLOOR-13+b,1);return}
+ const b=Math.round(Math.sin(T*1.6)*3);y+=b;ctx.save();
  ctx.strokeStyle='#5a3a22';ctx.lineWidth=2;for(const o of [-50,-18,18,50]){ctx.beginPath();ctx.moveTo(x+o*.9,y-92);ctx.lineTo(x+o*.6,y-38);ctx.stroke()}
  ctx.fillStyle='#24205a';ctx.beginPath();ctx.ellipse(x,y-130,92,48,0,0,7);ctx.fill();ctx.fillStyle='#3a3480';ctx.beginPath();ctx.ellipse(x-8,y-140,78,34,0,0,7);ctx.fill();
  ctx.fillStyle='#f2c14e';for(let k=0;k<7;k++){const sx=x-60+k*20+(k%2)*4,sy=y-150+((k*37)%30);ctx.fillRect(sx-1,sy-4,3,9);ctx.fillRect(sx-4,sy-1,9,3)}
@@ -874,8 +875,8 @@ function drawAirship(x,y){const b=Math.round(Math.sin(T*1.6)*3);y+=b;ctx.save();
 function lampGlow(x,y){if(!P)return;const lit=!!P.lamp,fl=!lit&&colossusDone();if(!lit&&!fl)return;const a=lit?.85+.1*Math.sin(T*3):Math.sin(T*9)>.55?.6:Math.sin(T*23)>.8?.3:0;if(a<=0)return;
  ctx.save();ctx.globalAlpha=a*.35;const g=ctx.createRadialGradient(x,y,4,x,y,lit?70:45);g.addColorStop(0,'#fff2a8');g.addColorStop(1,'rgba(255,210,90,0)');ctx.fillStyle=g;ctx.fillRect(x-80,y-80,160,160);
  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.55;ctx.fillStyle='#c98a2a';ctx.fillRect(x-30,y-16,60,32);ctx.globalAlpha=a*.7;ctx.fillStyle='#d9b060';ctx.fillRect(x-8,y-10,16,20);ctx.restore()}
-function drawLamp(sx,y){ctx.save();const lit=!!P.lamp,col=colossusDone();ctx.fillStyle='#3a3a4a';ctx.fillRect(sx-30,y-14,60,14);ctx.fillStyle='#d9a441';ctx.fillRect(sx-24,y-84,48,70);ctx.fillStyle=lit?'#fff6b0':col&&Math.sin(T*9)>.6?'#a08a50':'#2a3040';ctx.fillRect(sx-18,y-78,36,52);
- ctx.fillStyle='#d9a441';ctx.beginPath();ctx.moveTo(sx-30,y-84);ctx.lineTo(sx,y-108);ctx.lineTo(sx+30,y-84);ctx.fill();ctx.fillStyle='#5ad1c6';ctx.fillRect(sx+30,y-50,6,30);ctx.fillStyle='#c8423a';ctx.fillRect(sx+28,y-56,10,8);
+function drawLamp(sx,y){ctx.save();const lit=!!P.lamp,col=colossusDone();if(IMG.obj_lamp){const on=lit||col&&!(Math.sin(T*9)>.85||Math.sin(T*23)>.93);fr('obj_lamp',on?1:0,sx,y,1);ctx.fillStyle='#5ad1c6';ctx.fillRect(sx+34,y-44,6,30);ctx.fillStyle='#c8423a';ctx.fillRect(sx+32,y-50,10,8)}else{ctx.fillStyle='#3a3a4a';ctx.fillRect(sx-30,y-14,60,14);ctx.fillStyle='#d9a441';ctx.fillRect(sx-24,y-84,48,70);ctx.fillStyle=lit?'#fff6b0':col&&Math.sin(T*9)>.6?'#a08a50':'#2a3040';ctx.fillRect(sx-18,y-78,36,52);
+ ctx.fillStyle='#d9a441';ctx.beginPath();ctx.moveTo(sx-30,y-84);ctx.lineTo(sx,y-108);ctx.lineTo(sx+30,y-84);ctx.fill();ctx.fillStyle='#5ad1c6';ctx.fillRect(sx+30,y-50,6,30);ctx.fillStyle='#c8423a';ctx.fillRect(sx+28,y-56,10,8)}
  if(lit){const a=T*.8;ctx.globalAlpha=.25+.08*Math.sin(T*3);ctx.fillStyle='#fff6b0';ctx.beginPath();ctx.moveTo(sx,y-52);ctx.lineTo(sx+Math.cos(a)*900,y-52+Math.sin(a)*120-60);ctx.lineTo(sx+Math.cos(a)*900,y-52+Math.sin(a)*120+60);ctx.fill();ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(sx,y-52,46,0,7);ctx.fill()}ctx.restore()}
 function drawMobFx(m,sx,sy){ctx.save();
  if(m.guardT>0){ctx.strokeStyle='#ffe9a8';ctx.lineWidth=4;ctx.globalAlpha=.7+.2*Math.sin(T*14);ctx.beginPath();const cx=sx+m.dir*m.w*.45;ctx.arc(cx,sy-m.h/2,m.h*.6,m.dir>0?-1.1:Math.PI-1.1+0,m.dir>0?1.1:Math.PI+1.1);ctx.stroke()}
