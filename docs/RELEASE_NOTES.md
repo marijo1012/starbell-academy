@@ -4,6 +4,22 @@ Newest first. Written by Claude Code after each release (see CLAUDE.md). Release
 
 ---
 
+## 6 Dec 2026: Archer walk + shopkeeper blink (merge 032ea4b; commit e2bbd3b)
+
+No bible section: requested directly by Mario in the code chat.
+
+| Key | Group | Change |
+|---|---|---|
+| `archer_walk` | core | new 6-frame walk with the bow in every frame (was 4 frames, 2 played); scaled and foot-lined to `archer_idle` frame 1 (ax 37, ay 143) |
+| `shop` | academy | frame 2 is now a blink (replaces the unused reading pose) |
+
+- Archer: ground-shadow line removed; lime bowstring recoloured to idle's pale string; weapon points added for all 6 frames, so the upgrade glow follows the bow while walking. Removed the code stopgap (frames 1–2 only + forward lean).
+- Shopkeeper: blink shows for 0.12 s every 3–5 s (randomised); breathing bob kept.
+- Event-frame timing (Spark Mage blink, Pip's wave, shopkeeper blink) now keeps gaps inside each stated range (was up to ±1 s outside).
+- **Deviations:**
+  - On the Gemini sheet each bow overlapped the next frame's hair, so frames were split along hand-traced lines and the hidden back hair in frames 2–6 was filled from frame 1.
+  - The blink is frame 1 with closed eyes painted into the lenses from Gemini's blink, rather than Gemini's whole frame: its glasses sat 1–2 px off even at the best fit and would jump on every blink. Lens tint kept.
+
 ## 23 Nov 2026: Clocktide Harbor, Act 1 (commit c757fed, build 2e57967e38)
 
 Implements **Game Bible section 17, Act 1 (items 1–8)** plus the Act 1 parts of items 16–20 (drops, EXP, Boss Rush, achievement, report). Sections touched: 3.4, 5, 5.3, 7.1, 7.4, 8.

@@ -48,7 +48,7 @@ For backgrounds: replace the frame part with "wide side-scrolling game backgroun
 Elite (~9%) and shiny (~1%) monsters are live and use code tints of existing sprites, so they need no new art.
 
 ### Characters (idle 2 · walk · jump · attack · hurt each)
-✅ Freshman · ✅ Blade Cadet · ✅ Wind Archer · ✅ Spark Mage (new idle + blink, 4-frame walk with staff, 23 Nov) · ✅ Bell Knight · ✅ Gale Ranger (4-frame walk with bow, 23 Nov) · ✅ Astral Scholar
+✅ Freshman · ✅ Blade Cadet · ✅ Wind Archer (6-frame walk with bow, 6 Dec) · ✅ Spark Mage (new idle + blink, 4-frame walk with staff, 23 Nov) · ✅ Bell Knight · ✅ Gale Ranger (4-frame walk with bow, 23 Nov) · ✅ Astral Scholar
 
 ### Monsters
 | Monster | Frames |
@@ -64,7 +64,7 @@ Elite (~9%) and shiny (~1%) monsters are live and use code tints of existing spr
 | ✅ Moonlit Chimera (boss) | idle, walk, wind-up, leap, slam, hurt |
 
 ### NPCs and objects
-✅ Shopkeeper · ✅ Notice board · ✅ Fountain · ✅ Marlo the Outfitter · ✅ Pip the Pet Keeper (idle + wave, 23 Nov) · ✅ Lantern Well · ✅ Lantern Gate (4-frame swirl)
+✅ Shopkeeper (blink, 6 Dec) · ✅ Notice board · ✅ Fountain · ✅ Marlo the Outfitter · ✅ Pip the Pet Keeper (idle + wave, 23 Nov) · ✅ Lantern Well · ✅ Lantern Gate (4-frame swirl)
 
 ### Pets (3-frame loop)
 ✅ Pocket Chick · ✅ Mochi · ✅ Lantern Moth (new wings-down frame, 23 Nov) · ✅ Star Wisp
