@@ -1200,8 +1200,10 @@ function drawPlat(){if(!artReady)return drawPlatOld();
   ctx.save();ctx.beginPath();ctx.rect(z.x0-cam,FLOOR-30,z.x1-z.x0,H);ctx.clip();
   const th=Math.round(48*top.height/top.width),fh=Math.round(48*fill.height/fill.width);for(let x=Math.floor(a/48)*48;x<b;x+=48){for(let y=FLOOR-4+th;y<H;y+=fh)ctx.drawImage(fill,x-cam,y,48,fh);ctx.drawImage(top,x-cam,FLOOR-4,48,th)}
   ctx.restore()}
- for(const p of PLAT){if(p.h>20||p.x+p.w<cam-40||p.x>cam+W+40)continue;const z=ZONES[Math.max(0,zoneAt(p.x))],k=z.tk[2],m=MAN[k],im=IMG[k];if(!im||!m){if(typeof z.fb==='string')codePlat(p,z);continue}const w=p.w+24,h=Math.min(m.fh*w/m.fw,z.ph||86);
+ for(const p of PLAT){if(p.h>20||p.x+p.w<cam-40||p.x>cam+W+40)continue;const z=ZONES[Math.max(0,zoneAt(p.x))],k=z.tk[2],m=MAN[k],im=IMG[k];if(!im||!m){if(typeof z.fb==='string')codePlat(p,z);continue}const w=p.w+24,pt=PTOP[k];if(pt!=null){const sc=w/m.fw;ctx.drawImage(im,0,0,m.fw,m.fh,p.x-12-cam,Math.round(p.y-pt*sc),w,Math.round(m.fh*sc));continue}const h=Math.min(m.fh*w/m.fw,z.ph||86);
   ctx.drawImage(im,0,0,m.fw,m.fh,p.x-12-cam,p.y-8,w,h)}}
+/* platform art with decoration above the walk line (chains, railings): art rows above the line */
+const PTOP={p_wharf:0.0,p_docks:93.1,p_rig:0.0,p_light:34.8};
 function drawObjects(){if(!artReady)return;ctx.textAlign='center';ctx.font='600 16px "Starbell","StarbellNum",monospace';
  const lab=(t,x,y,hi)=>{if(x<-60||x>W+60)return;ctx.fillStyle=hi?'#f2c14e':'#1b1633cc';const w=ctx.measureText(t).width+14;x=clamp(x,w/2+4,W-w/2-4);ctx.fillRect(x-w/2,y-16,w,22);ctx.fillStyle=hi?'#1b1633':'#f6ecd2';ctx.fillText(t,x,y)};
  for(const o of MAPS[MAP].obj){const sx=o.x-cam;if(sx<-200||sx>W+200||(o.cond&&!o.cond()))continue;const gate=o.k==='warp'||o.k==='exit';
