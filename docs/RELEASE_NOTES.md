@@ -4,6 +4,23 @@ Newest first. Written by Claude Code after each release (see CLAUDE.md). Release
 
 ---
 
+## 6 Dec 2026: Walks with the weapon in every frame (merge 8d7edcf; commit f492331)
+
+No bible section: requested directly by Mario in the code chat.
+
+| Key | Group | Change |
+|---|---|---|
+| `fresh_walk` | core | new 6-frame walk with the practice sword (was 5, sword in frame 1 only) |
+| `blade_walk` | core | new 5-frame walk (Gemini frame 4 dropped: fist hides the hilt) |
+| `knight_walk` | core | new 5-frame walk (Gemini frame 5 dropped: sword angle jumps); all frames played, walk bob kept |
+| `laureate_walk` | core | new 6-frame walk at `laureate_idle` scale; the ds 0.87 scaling fix removed |
+
+- Scale and foot line matched to each character's idle frame 1.
+- Weapon points re-marked for all 22 new frames, so the upgrade glow stays on the blade or bow while walking (previously it dropped out on these walks).
+- **Deviations:**
+  - Frames touch on the Gemini sheets and blades cross into the next frame; frames were split along min-cost seams and each blade traced back to its own frame.
+  - Laureate's bowstring keyed out with the magenta (it was pinkish grey); redrawn as a 1 px pale grey line from the bow tip, behind the body.
+
 ## 6 Dec 2026: Archer walk + shopkeeper blink (merge 032ea4b; commit e2bbd3b)
 
 No bible section: requested directly by Mario in the code chat.

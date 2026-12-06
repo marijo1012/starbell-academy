@@ -100,7 +100,7 @@ These would improve the existing game. None of them block anything.
 - [x] **Astral star bolt**: blue star projectile for the Scholar's basic attack · 2–3 frames · ~64×64
 - [x] **Bell Knight slash trail**: gold crescent arc · 3–4 frames · ~192×128
 - [x] **Spinning gold coin** drop (the coin is a single frame now) · 4 frames · ~32×32
-- [ ] **Walks with the weapon in every frame** for Blade Cadet, Freshman, Bell Knight and Laureate (the upgrade glow only shows on frames where the weapon is drawn)
+- [x] **Walks with the weapon in every frame** for Blade Cadet, Freshman, Bell Knight and Laureate (6 Dec)
 - [ ] **Monster hurt/flash frames** for slimes, worm, bat, frog, wisp (optional; the game flashes them white now)
 
 ---
