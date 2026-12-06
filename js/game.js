@@ -76,7 +76,7 @@ boss:{hpM:25,atkM:1.2,expM:25,goldM:10,ai:'boss',isBoss:1,lvl:18,wake:'The old b
  gull:{ai:'gull',skin:'gull',w:52,h:34,spd:150,fly:1,lvb:1,ms:.42,hpM:.8,atkM:1.05,expM:1.2,goldM:1.1,names:['Kite Gull'],pals:[{w:'#f3e7c9',b:'#ffffff',e:'#2a2030'}],rows:BA},
  automaton:{ai:'golem',skin:'automaton',w:52,h:72,spd:44,lvb:2,ms:.45,hpM:2.6,atkM:1.4,expM:2.6,goldM:2.4,drop:.16,vent:1,names:['Rusted Automaton'],pals:[{k:'#a0522d',e:'#ffd36a',l:'#6a3a20'}],rows:[GO]},
  jelly:{ai:'jelly',skin:'jelly',w:46,h:46,spd:46,fly:1,ms:.27,hpM:1,atkM:1,expM:1.3,goldM:1.2,names:['Storm Jelly'],pals:[{w:'#6ff2ff',b:'#ffe45c',e:'#1d2a4a'}],rows:BA},
- colossus:{ai:'boss',skin:'colossus',isBoss:1,lvl:50,w:110,h:140,spd:70,ms:1.25,hpM:91,atkM:1.3,expM:60,goldM:60,names:['Brass Colossus'],wake:'Steam hisses across the deck… the Brass Colossus lurches awake!',dmsg:'The Colossus grinds to a halt. The lighthouse lamp blazes back to life!',pals:[{s:'#8a6a2a',h:'#d9a441',e:'#ff8a3d',m:'#3a2a10',g:'#ffe45c',c:'#f3e7c9'}],rows:[BO],sc:4},
+ colossus:{ai:'boss',skin:'colossus',isBoss:1,lvl:50,w:140,h:270,spd:70,ms:1,hpM:91,atkM:1.3,expM:60,goldM:60,names:['Brass Colossus'],wake:'Steam hisses across the deck… the Brass Colossus lurches awake!',dmsg:'The Colossus grinds to a halt. The lighthouse lamp blazes back to life!',pals:[{s:'#8a6a2a',h:'#d9a441',e:'#ff8a3d',m:'#3a2a10',g:'#ffe45c',c:'#f3e7c9'}],rows:[BO],sc:4},
  mirror:{ai:'mirror',w:30,h:60,spd:170,names:['Your Shadow'],hpM:1,atkM:1,expM:0,goldM:0,pals:[{g:'#000',l:'#222',e:'#c98aff',m:'#000',d:'#111'}],rows:[SL]}
 };
 /* Monster stats come from one level curve (L = monster level) times each type's role multipliers.
@@ -830,19 +830,20 @@ function updJelly(m,dt,dx,adx,near,sp){const z=ZONES[m.z];m.chg=(m.chg||0)-dt;m.
   m.vx+=((Math.sign(tx-m.x)||1)*Math.min(sp,Math.abs(tx-m.x))-m.vx)*dt*1.5;m.vy+=((ty-m.y)*1.2-m.vy)*dt*2;if(near&&adx<300&&m.pt<=0){m.st='charge';m.sT=.9}}
  if(Math.abs(dx)>4)m.dir=Math.sign(dx);m.x=clamp(m.x+m.vx*dt,z.x0+20,z.x1-20);m.y=clamp(m.y+m.vy*dt,90,FLOOR-10)}
 /* Brass Colossus (section 5.3) */
-function updColossus(m,dt,dx,sp){const z=ZONES[m.z],X0=z.x0+70,X1=z.x1-70,ph=m.hp<m.mhp*.3?3:m.hp<m.mhp*.6?2:1;m.sT-=dt;m.furn=(m.furn||0)-dt;
- if(ph>(m.ph||1)){m.ph=ph;shake=.45;sfx('boss');msg(ph===2?'Phase 2 · "Overcharge!" Its shoulder coils crackle…':'Phase 3 · "Overheat!" The furnace is glowing white-hot!','#ffd23f');
+function updColossus(m,dt,dx,sp){const z=ZONES[m.z],X0=z.x0+70,X1=z.x1-70,ph=m.hp<m.mhp*.3?3:m.hp<m.mhp*.6?2:1;m.sT-=dt;m.furn=(m.furn||0)-dt;m.castT=(m.castT||0)-dt;m.stompT=(m.stompT||0)-dt;
+ if(ph>(m.ph||1)){m.ph=ph;shake=.45;sfx('boss');if(ph===2)m.castT=1.4;msg(ph===2?'Phase 2 · "Overcharge!" Its shoulder coils crackle…':'Phase 3 · "Overheat!" The furnace is glowing white-hot!','#ffd23f');
   if(ph===2)for(const k of [-1,1]){const x=clamp(m.x+k*260,X0,X1),c=spawnMob('automaton',m.z,x,m.rush?m.lvl:48);if(m.rush){c.rush=1;c.y=FLOOR}c.aggro=1;anim('fx_upgrade',x,FLOOR-60,.9,.6,{c:1})}
   if(ph===3){m.spd*=1.25;m.ft=4}}
  const f3=ph===3?.75:1;
- if(ph>=2){m.k2=(m.k2==null?3:m.k2)-dt;if(m.k2<=0){m.k2=ph===3?5:4.2;for(const o of [-140,0,140])addMark(P.x+o+rnd(-20,20),50,1,m.atk*1,'bolt')}}
- if(ph===3){m.vq=(m.vq==null?2:m.vq)-dt;if(m.vq<=0){m.vq=8;const n=6,w=(X1-X0)/n;for(let k=0;k<n;k++)addMark(X0+w*(k+.5),62,1.1+k*.38,m.atk*1.3,'steam');msg('The vents are erupting left to right!','#ffb0b0')}
-  m.ft=(m.ft==null?4:m.ft)-dt;if(m.ft<=0){m.ft=12;m.furn=3;msg('The furnace door swings open! Hit it for double damage!','#ffd23f');sfx('chest')}}
- if(m.st==='idle'||m.st==='walk'){m.dir=Math.sign(dx)||1;m.vx=m.dir*sp*.7;if(m.sT<=0){const adx=Math.abs(dx);
+ if(ph>=2){m.k2=(m.k2==null?3:m.k2)-dt;if(m.k2<=0){m.k2=ph===3?5:4.2;m.castT=Math.max(m.castT,.7);for(const o of [-140,0,140])addMark(P.x+o+rnd(-20,20),50,1,m.atk*1,'bolt')}}
+ if(ph===3){m.vq=(m.vq==null?2:m.vq)-dt;if(m.vq<=0){m.vq=8;m.stompT=.7;shake=Math.max(shake,.35);const n=6,w=(X1-X0)/n;for(let k=0;k<n;k++)addMark(X0+w*(k+.5),62,1.1+k*.38,m.atk*1.3,'steam');msg('The vents are erupting left to right!','#ffb0b0')}
+  m.ft=(m.ft==null?4:m.ft)-dt;if(m.ft<=0&&(m.st==='walk'||m.st==='idle')){m.ft=12;m.furn=3;msg('The furnace door swings open! Hit it for double damage!','#ffd23f');sfx('chest')}}
+ if(m.furn>0||m.castT>0){if(m.st==='idle'||m.st==='walk'){m.st='idle';m.vx=0;m.sT=Math.max(m.sT,.3)}}
+ else if(m.st==='idle'||m.st==='walk'){m.dir=Math.sign(dx)||1;m.vx=m.dir*sp*.7;if(m.sT<=0){const adx=Math.abs(dx);
    if(adx<300&&Math.random()<.65){m.st='wind';m.sT=.8*f3;m.vx=0;m.cl=270}else{m.st='stomp';m.sT=.45;m.vx=0}}}
  else if(m.st==='wind'){m.vx=0;if(m.sT<=0){m.st='walk';m.sT=1.3*f3;m.slamT=.35;shake=.3;anim('shock',m.x+m.dir*150,m.y+4,1,.4,{flip:m.dir<0});
    const px=P.x-m.x;if(P.deadT<=0&&Math.sign(px)===m.dir&&Math.abs(px)<m.cl&&Math.abs(P.y-m.y)<100)hurtP(m.atk*1.5,m.x)}}
- else if(m.st==='stomp'){m.vx=0;if(m.sT<=0){m.st='walk';m.sT=1.5*f3;m.slamT=.4;shake=.25;for(const o of [-170,0,170])addMark(clamp(P.x+o,X0,X1),55,1,m.atk*1.2,'steam')}}
+ else if(m.st==='stomp'){m.vx=0;if(m.sT<=0){m.st='walk';m.sT=1.5*f3;m.stompT=.35;shake=.35;for(const o of [-170,0,170])addMark(clamp(P.x+o,X0,X1),55,1,m.atk*1.2,'steam')}}
  else{m.st='walk';m.sT=1}
  m.x=clamp(m.x,X0,X1)}
 /* NPCs and the lamp */
@@ -878,9 +879,9 @@ function drawMobFx(m,sx,sy){ctx.save();
  if(m.ai==='gull'&&m.st==='cry'){ctx.globalAlpha=.55+.3*Math.sin(T*20);ctx.strokeStyle='#ff5a5a';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(sx,sy-m.h/2);ctx.lineTo(m.tx-cam,m.ty);ctx.stroke();ctx.setLineDash([])}
  if(m.ai==='jelly'){const c=m.st==='charge';if(c||m.chg>0){const f=c?1-m.sT/.9:1;ctx.globalAlpha=c?.18+.25*f:.35;ctx.fillStyle='#ffe45c';ctx.beginPath();ctx.arc(sx,sy-m.h/2,c?120*f:m.w*.8,0,7);ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#ffe45c';ctx.lineWidth=2;if(c){ctx.beginPath();ctx.arc(sx,sy-m.h/2,120,0,7);ctx.stroke()}}
   ctx.globalAlpha=.9;ctx.strokeStyle='#ffe45c';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<4;k++){const yy=sy-m.h*.6+k*6;ctx.moveTo(sx-6,yy);ctx.lineTo(sx+(k%2?6:-2),yy+3)}ctx.stroke()}
- if(m.type==='colossus'){const by=sy-m.h*.42,o=m.furn>0;ctx.globalAlpha=o?.75+.25*Math.sin(T*16):.45+.15*Math.sin(T*4);ctx.fillStyle=o?'#fff2a8':'#ff8a3d';ctx.beginPath();ctx.arc(sx,by,o?24:16,0,7);ctx.fill();ctx.globalAlpha*=.4;ctx.beginPath();ctx.arc(sx,by,o?40:26,0,7);ctx.fill();
-  if(o){ctx.globalAlpha=1;ctx.font='700 16px "Starbell","StarbellNum",monospace';ctx.textAlign='center';ctx.fillStyle='#1b1633';ctx.fillText('×2',sx+1,by-25);ctx.fillStyle='#ffd23f';ctx.fillText('×2',sx,by-26)}
-  if((m.ph||1)>=2){ctx.globalAlpha=.9;ctx.strokeStyle='#ffe45c';ctx.lineWidth=2;for(const s of [-1,1]){ctx.beginPath();let x=sx+s*m.w*.42,y=sy-m.h*.85;ctx.moveTo(x,y);for(let k=0;k<3;k++){x+=rnd(-8,8);y-=rnd(6,12);ctx.lineTo(x,y)}ctx.stroke()}}}
+ if(m.type==='colossus'&&m.furn>0){const real=!!IMG.colossus_furnace,bx=sx+(real?(m.dir<0?-15:15):0),by=sy-(real?162:m.h*.42);
+  if(!real){ctx.globalAlpha=.75+.25*Math.sin(T*16);ctx.fillStyle='#fff2a8';ctx.beginPath();ctx.arc(bx,by,24,0,7);ctx.fill()}
+  ctx.globalAlpha=1;ctx.font='700 16px "Starbell","StarbellNum",monospace';ctx.textAlign='center';ctx.fillStyle='#1b1633';ctx.fillText('×2',bx+1,by-33);ctx.fillStyle='#ffd23f';ctx.fillText('×2',bx,by-34)}
  ctx.restore()}
 function drawKettle(sx){const y=FLOOR;ctx.save();ctx.fillStyle='#5a3a22';ctx.fillRect(sx-62,y-14,124,14);ctx.fillStyle='#ff8a3d';ctx.globalAlpha=.6+.3*Math.sin(T*7);ctx.fillRect(sx-30,y-12,60,8);ctx.globalAlpha=1;
  ctx.fillStyle='#b8862e';ctx.beginPath();ctx.ellipse(sx,y-62,58,50,0,0,7);ctx.fill();ctx.fillStyle='#d9a441';ctx.beginPath();ctx.ellipse(sx-8,y-70,46,38,0,0,7);ctx.fill();ctx.fillStyle='#f2d27a';ctx.fillRect(sx-30,y-92,12,22);
@@ -1210,7 +1211,12 @@ function drawPlatOld(){for(const p of PLAT){const x0=Math.max(p.x,cam-10),x1=Mat
   ctx.fillStyle=z.gr;ctx.fillRect(a-cam,p.y,b-a,p.h);ctx.fillStyle=z.top;ctx.fillRect(a-cam,p.y,b-a,6);ctx.fillStyle='#0002';for(let x=Math.ceil(a/24)*24;x<b;x+=24)ctx.fillRect(x-cam,p.y+10+(x%48?6:18),12,4)}}}
 function bar(x,y,w,h,v,col,bg){ctx.fillStyle=bg||'#1b1633';ctx.fillRect(x,y,w,h);ctx.fillStyle=col;ctx.fillRect(x+2,y+2,(w-4)*clamp(v,0,1),h-4)}
 const MSC={slime:.42,worm:.48,bat:.42,golem:.52,boss:.8};
-function mobKey(m){const sk=MT[m.type].skin||m.type;switch(m.ai){
+/* Brass Colossus frames: furnace (whole 3 s window) > punch wind-up / punch > vent stomp > overcharge > hurt > walk / idle */
+function colKey(m){const h=k=>IMG['colossus_'+k];
+ if(m.furn>0&&h('furnace'))return ['colossus_furnace',0];if(m.st==='wind')return ['colossus_wind',0];if(m.slamT>0)return ['colossus_slam',0];
+ if((m.st==='stomp'||m.stompT>0)&&h('leap'))return ['colossus_leap',0];if(m.castT>0&&h('charge'))return ['colossus_charge',0];
+ if(m.hurtT>0)return ['colossus_hurt',0];return Math.abs(m.vx)>1?['colossus_walk',m.wd/34]:['colossus_idle',m.anim*1.1]}
+function mobKey(m){const sk=MT[m.type].skin||m.type;if(m.type==='colossus')return colKey(m);switch(m.ai){
   case 'slime':{if(m.type==='frog')return [sk,!m.onG?2:m.tm<.25?1:0];if(m.type!=='slime')return [sk,!m.onG?2:m.tm<.25?1:0];const k=m.v?'slime_p':'slime_g';return [k,!m.onG?(m.v?1:2):m.tm<.25?(m.v?2:1):0]}
  case 'crab':return m.guardT>0||m.st==='wind'?[sk+'_wind',0]:m.slamT>0?[sk+'_slam',0]:[sk+'_walk',Math.abs(m.vx)>1?m.wd/10:0];
  case 'gull':return [sk,m.st==='cry'?0:m.anim*(m.st==='dive'?4:9)];case 'jelly':return [sk,m.anim*(m.st==='charge'?14:4)];
