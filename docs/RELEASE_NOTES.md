@@ -4,6 +4,27 @@ Newest first. Written by Claude Code after each release (see CLAUDE.md). Release
 
 ---
 
+## 7 Dec 2026: Brass Colossus art (merge 9cea5d3; commit 09f91dd)
+
+Section 5.3 art. Replaces the brass-Gargoyle placeholders.
+
+| Key | Group | Frames | Used for |
+|---|---|---|---|
+| `colossus_idle` | harbor1 | 2 | standing, slow loop |
+| `colossus_walk` | harbor1 | 2 | heavy walk (one frame per ~34 px moved) |
+| `colossus_wind` | harbor1 | 1 | Piston Punch wind-up |
+| `colossus_slam` | harbor1 | 1 | the punch |
+| `colossus_leap` | harbor1 | 1 | Steam Vents stomp and the phase 3 vent sequence (stronger screen shake) |
+| `colossus_charge` | harbor1 | 1 | **new**: phase 1→2 transition (1.4 s) and each phase 2–3 lightning cast (0.7 s) |
+| `colossus_furnace` | harbor1 | 1 | **new**: held for the whole 3 s furnace window in phase 3 |
+| `colossus_hurt` | harbor1 | 1 | crits and stuns |
+
+- About 300 px from lamp to feet, drawn at scale 1, all frames on one foot line. Lamp glass in idle 1, wind-up and punch filled dim amber; pink fringe, glow halos and pink-tinted steam cleaned.
+- Code-drawn furnace glow and shoulder lightning removed (both are in the art); the "×2" label sits over the open furnace core.
+- **Deviations:**
+  - Hitbox now 140×270 (was 110×140) to match the bigger sprite, so it is easier to hit and its bar sits higher.
+  - The Colossus stands still while the furnace door is open and while the overcharge frame shows; the door only opens between attacks (before, it could punch with the door open). Vents and lightning keep going.
+
 ## 6 Dec 2026: Walks with the weapon in every frame (merge 8d7edcf; commit f492331)
 
 No bible section: requested directly by Mario in the code chat.
