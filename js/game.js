@@ -72,8 +72,8 @@ boss:{hpM:25,atkM:1.2,expM:25,goldM:10,ai:'boss',isBoss:1,lvl:18,wake:'The old b
  mimic:{ai:'mimic',skin:'mimic',w:50,h:66,spd:60,ms:.5,hpM:1.6,atkM:1.3,expM:2.8,goldM:2,drop:.1,names:['Portrait Mimic'],pals:[{k:'#c9a060',e:'#ff5a5a',l:'#8a6a3a'}],rows:[GO]},
  armour:{ai:'golem',skin:'armour',w:54,h:70,spd:42,lvb:1,ms:.53,hpM:2.6,atkM:1.4,expM:3.2,goldM:2.4,drop:.16,sweep:1,names:['Cursed Armour'],pals:[{k:'#6a6a8a',e:'#c98aff',l:'#4a4a66'}],rows:[GO]},
  shadow:{ai:'boss',skin:'shade',isBoss:1,lvl:40,w:90,h:118,spd:95,ms:.52,hpM:70,atkM:1.3,expM:60,goldM:60,names:["The Headmaster's Shadow"],wake:'The cracked bell seal flares violet… the Headmaster\'s Shadow rises!',dmsg:'The Shadow shrieks as the bell seal flares… and a single black page tears free and flies upward.',pals:[{s:'#2a1a4a',h:'#4a3a7a',e:'#c98aff',m:'#140c28',g:'#8a4ad6',c:'#8a80c0'}],rows:[BO],sc:4},
- crab:{ai:'crab',skin:'crab',w:52,h:46,spd:62,ms:.4,hpM:1.5,atkM:1,expM:1.3,goldM:1.2,names:['Gear Crab'],pals:[{k:'#d9a441',e:'#5ad1c6',l:'#8a5a2a'}],rows:[GO]},
- gull:{ai:'gull',skin:'gull',w:52,h:34,spd:150,fly:1,lvb:1,ms:.42,hpM:.8,atkM:1.05,expM:1.2,goldM:1.1,names:['Kite Gull'],pals:[{w:'#f3e7c9',b:'#ffffff',e:'#2a2030'}],rows:BA},
+ crab:{ai:'crab',skin:'crab',w:52,h:46,spd:62,ms:1,hpM:1.5,atkM:1,expM:1.3,goldM:1.2,names:['Gear Crab'],pals:[{k:'#d9a441',e:'#5ad1c6',l:'#8a5a2a'}],rows:[GO]},
+ gull:{ai:'gull',skin:'gull',w:52,h:34,spd:150,fly:1,lvb:1,ms:1,hpM:.8,atkM:1.05,expM:1.2,goldM:1.1,names:['Kite Gull'],pals:[{w:'#f3e7c9',b:'#ffffff',e:'#2a2030'}],rows:BA},
  automaton:{ai:'golem',skin:'automaton',w:52,h:72,spd:44,lvb:2,ms:.45,hpM:2.6,atkM:1.4,expM:2.6,goldM:2.4,drop:.16,vent:1,names:['Rusted Automaton'],pals:[{k:'#a0522d',e:'#ffd36a',l:'#6a3a20'}],rows:[GO]},
  jelly:{ai:'jelly',skin:'jelly',w:46,h:46,spd:46,fly:1,ms:.27,hpM:1,atkM:1,expM:1.3,goldM:1.2,names:['Storm Jelly'],pals:[{w:'#6ff2ff',b:'#ffe45c',e:'#1d2a4a'}],rows:BA},
  colossus:{ai:'boss',skin:'colossus',isBoss:1,lvl:50,w:140,h:270,spd:70,ms:1,hpM:91,atkM:1.3,expM:60,goldM:60,names:['Brass Colossus'],wake:'Steam hisses across the deck… the Brass Colossus lurches awake!',dmsg:'The Colossus grinds to a halt. The lighthouse lamp blazes back to life!',pals:[{s:'#8a6a2a',h:'#d9a441',e:'#ff8a3d',m:'#3a2a10',g:'#ffe45c',c:'#f3e7c9'}],rows:[BO],sc:4},
@@ -1218,8 +1218,8 @@ function colKey(m){const h=k=>IMG['colossus_'+k];
  if(m.hurtT>0)return ['colossus_hurt',0];return Math.abs(m.vx)>1?['colossus_walk',m.wd/34]:['colossus_idle',m.anim*1.1]}
 function mobKey(m){const sk=MT[m.type].skin||m.type;if(m.type==='colossus')return colKey(m);switch(m.ai){
   case 'slime':{if(m.type==='frog')return [sk,!m.onG?2:m.tm<.25?1:0];if(m.type!=='slime')return [sk,!m.onG?2:m.tm<.25?1:0];const k=m.v?'slime_p':'slime_g';return [k,!m.onG?(m.v?1:2):m.tm<.25?(m.v?2:1):0]}
- case 'crab':return m.guardT>0||m.st==='wind'?[sk+'_wind',0]:m.slamT>0?[sk+'_slam',0]:[sk+'_walk',Math.abs(m.vx)>1?m.wd/10:0];
- case 'gull':return [sk,m.st==='cry'?0:m.anim*(m.st==='dive'?4:9)];case 'jelly':return [sk,m.anim*(m.st==='charge'?14:4)];
+ case 'crab':return m.guardT>0?[sk+'_wind',0]:m.st==='wind'?[sk+'_walk',1]:m.slamT>0?[sk+'_slam',0]:[sk+'_walk',Math.abs(m.vx)>1?m.wd/10:0];
+ case 'gull':return m.st==='cry'||m.st==='dive'?[sk,IMG[sk]&&MAN[sk]&&MAN[sk].n>=4?3:0]:[sk,MAN[sk]&&MAN[sk].n>=4?[0,1,2,1][Math.floor(m.anim*9)%4]:m.anim*9];case 'jelly':return [sk,m.anim*(m.st==='charge'?14:4)];
  case 'worm':return ['worm',m.anim*5];case 'bat':return m.dive>0&&IMG[sk+'_dive']?[sk+'_dive',0]:[sk,m.anim*9];
   case 'mimic':return [sk+(m.st==='disguise'&&RA(sk+'_disg')?'_disg':m.st==='lunge'?'_slam':m.st==='reveal'?'_wind':'_walk'),m.st==='walk'?m.wd/11:0];
   case 'mirror':{const c=m.sk;return m.atkA>0?[c+'_attack',(1-m.atkA/.3)*3]:Math.abs(m.vx)>1?[c+'_walk',m.wd/26]:[c+'_idle',m.anim*2.2]}
@@ -1243,7 +1243,7 @@ function drawMob(m){
   ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(sx,m.fly?FLOOR:sy,m.w/2,4,0,0,7);ctx.fill();
   const jx=m.st==='wind'||m.st==='prep'?Math.sin(T*60)*2:0,ek=m.elite?eliteKey(k,m.elite):k,es=(m.ai==='mirror'?.5:m.elite?sc*1.15:sc)*(m.mini?.62:1)*(m.kid?.75:1),ek2=m.ai==='mirror'?eliteKey(k,'shadow'):ek;
    if(!RA('mimic_disg')&&(m.st==='disguise'||m.st==='reveal')){ctx.save();ctx.fillStyle='#1a1030';ctx.fillRect(sx-40,sy-m.h-30,80,m.h+30);ctx.strokeStyle='#c9a060';ctx.lineWidth=6;ctx.strokeRect(sx-40,sy-m.h-30,80,m.h+30);ctx.restore()}
-   const ph=MT[m.type].phase&&!(m.dive>0)&&(m.dcd||9)>.6;if(ph)ctx.globalAlpha=.35;if(m.elite==='shiny'){ctx.save();ctx.globalAlpha=.35+.2*Math.sin(T*6);ctx.fillStyle='#ffe680';ctx.beginPath();ctx.ellipse(sx,sy-m.h/2,m.w*.9,m.h*.75,0,0,7);ctx.fill();ctx.restore();if(Math.random()<.15)fx.push({k:'p',x:m.x+rnd(-20,20),y:m.y-rnd(0,m.h),vx:0,vy:-40,life:.6,max:.6,c:'#fff6b0',s:3})}XF=null;fr(ek2,i,sx+jx,sy+(m.fly?0:2),es,fl);ctx.globalAlpha=1;if(m.st==='reveal'&&!RA('mimic_disg')){ctx.fillStyle='#ff3030';ctx.fillRect(sx-14,sy-m.h*.78,8,6);ctx.fillRect(sx+6,sy-m.h*.78,8,6)}if(m.flash>0){ctx.globalAlpha=.7;fr(k,i,sx+jx,sy+(m.fly?0:2),es,fl,1);ctx.globalAlpha=1}
+   const ph=MT[m.type].phase&&!(m.dive>0)&&(m.dcd||9)>.6;if(ph)ctx.globalAlpha=.35;if(m.elite==='shiny'){ctx.save();ctx.globalAlpha=.35+.2*Math.sin(T*6);ctx.fillStyle='#ffe680';ctx.beginPath();ctx.ellipse(sx,sy-m.h/2,m.w*.9,m.h*.75,0,0,7);ctx.fill();ctx.restore();if(Math.random()<.15)fx.push({k:'p',x:m.x+rnd(-20,20),y:m.y-rnd(0,m.h),vx:0,vy:-40,life:.6,max:.6,c:'#fff6b0',s:3})}XF=null;const cb=m.ai==='crab'&&Math.abs(m.vx)>1&&!(m.guardT>0)?-Math.round(Math.abs(Math.sin(m.wd/6))*2):0;fr(ek2,i,sx+jx,sy+(m.fly?0:2)+cb,es,fl);ctx.globalAlpha=1;if(m.st==='reveal'&&!RA('mimic_disg')){ctx.fillStyle='#ff3030';ctx.fillRect(sx-14,sy-m.h*.78,8,6);ctx.fillRect(sx+6,sy-m.h*.78,8,6)}if(m.flash>0){ctx.globalAlpha=.7;fr(k,i,sx+jx,sy+(m.fly?0:2)+cb,es,fl,1);ctx.globalAlpha=1}
   XF=null;drawMobFx(m,sx,sy);drawMobUi(m,sx,sy);return}
  const set=MS[m.type][m.v]||MS[m.type][0];let img=set[0];if(m.type==='bat')img=set[Math.floor(m.anim*8)%2];
  const sx=m.x-cam,sy=m.y;let bob=m.type==='slime'&&m.onG?Math.sin(m.anim*6)*1.5:0;
