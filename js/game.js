@@ -116,7 +116,7 @@ let LOADING=0;function needMap(i,fn){const gs=mapGroups(i);if(gs.every(gReady)){
 function whiteOf(k){if(WIMG[k])return WIMG[k];const im=IMG[k],c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);return WIMG[k]=c}
 /* animation smoothness: per-key frame sequences, code breathing, squash/stretch hook (XF) */
 const SEQ={warden_walk:{f:[1,2,3,4]},pet_moth:{f:[0,1,2,1]},
- shop:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:5,dur:.12,seed:3}},ranger_idle:{f:[0],bob:1.5},pet_grimoire:{f:[0],bob:3,per:2.2},
+ shop:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:5,dur:.12,seed:3}},npc_wren:{f:[0],ev:{fr:1,lo:3,hi:5,dur:.6,seed:4}},ranger_idle:{f:[0],bob:1.5},pet_grimoire:{f:[0],bob:3,per:2.2},
  /* ev: an extra frame shown now and then: every lo..hi seconds for dur seconds (mage blink, Pip's wave) */
  mage_idle:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:4,dur:.16,seed:1}},npc_pets:{f:[0],ev:{fr:1,lo:4,hi:6,dur:1.3,seed:2,near:1}}};
 let PIPW=-9,PIPN=false;
@@ -145,7 +145,7 @@ const MAPS=[
   {name:'Hall of Whispering Books',x0:2700,x1:4700,lv:2,fb:2,mobs:['slime','bat','golem','bat'],cap:14,dlv:10,sky:['#2e2140','#5d3f56'],gr:'#5a3b2a',top:'#b07a40',bg:[['bg_lib_far',.12,0],['bg_lib_mid',.42,290]],tk:['t_lib_top','t_lib_fill','p_lib']},
   {name:'Old Bell Tower',x0:4700,x1:6200,lv:3,fb:3,mobs:['bat'],cap:4,dlv:16,boss:'boss',bx:5900,rec:'Boss area · recommended Lv 15+',sky:['#1e1640','#8a4a7a'],gr:'#433d52',top:'#7a7390',bg:[['bg_tower_far',.06,0],['bg_tower_mid',.22,260],['bg_tower_near',.55,190]],tk:['t_tower_top','t_tower_fill','p_tower']}],
   plats:[[1050,385,160],[1300,315,140],[1560,385,180],[1900,330,160],[2200,390,200],[2460,320,140],[2860,380,180],[3110,305,160],[3360,375,200],[3660,300,160],[3960,380,180],[4260,320,200],[4900,375,150],[5180,300,160],[5470,375,150]],
-  obj:[{k:'warp',x:50,to:1,tx:160,lv:20,label:'Lantern Gate · Lv 20+'},{k:'warp',x:5300,to:3,tx:160,lv:30,key:1,stair:1,ly:-150,label:'Sealed Stair · Lv 30 + Moonstone Key'},{k:'deco',art:'board',x:150,s:.62,ly:-96,label:'Gardens → Library → Bell Tower'},{k:'heal',art:'fountain',x:470,s:.78,fps:5,dy:4,ly:-104,label:'Fountain · rest here to heal'},{k:'shop',art:'shop',x:735,s:.58,fps:1/3,label:'Shopkeeper · Shop'},{k:'dock',art:'npc_wren',x:845,to:5,lv:40,s:.58,ly:-190,cond:()=>shadowDone(),label:'Skyward Dock · Lv 40'}]},
+  obj:[{k:'warp',x:50,to:1,tx:160,lv:20,label:'Lantern Gate · Lv 20+'},{k:'warp',x:5300,to:3,tx:160,lv:30,key:1,stair:1,ly:-150,label:'Sealed Stair · Lv 30 + Moonstone Key'},{k:'deco',art:'board',x:150,s:.62,ly:-96,label:'Gardens → Library → Bell Tower'},{k:'heal',art:'fountain',x:470,s:.78,fps:5,dy:4,ly:-104,label:'Fountain · rest here to heal'},{k:'shop',art:'shop',x:735,s:.58,fps:1/3,label:'Shopkeeper · Shop'},{k:'dock',art:'npc_wren',x:845,to:5,lv:40,s:1,ly:-128,cond:()=>shadowDone(),label:'Skyward Dock · Lv 40'}]},
  {name:'Lanternfall Village',w:6400,spawn:300,music:'night',shop:{name:"Marlo's Lantern Outfitter",note:'Lanternfall gear is only sold here.',tiers:[5,6],bulk:1},zones:[
   {name:'Lanternfall Village',x0:0,x1:1100,lv:0,safe:1,sky:['#3a2a5a','#ff9e6a'],gr:'#5a4636',top:'#c8a46a',bg:[['bg_vil_far',.12,0],['bg_vil_mid',.35,300]],tk:['t_vil_top','t_vil_fill','p_vil']},
   {name:'Mistveil Marsh',x0:1100,x1:3400,mobs:['frog','wisp','frog'],cap:14,dlv:22,sky:['#2a4a4a','#9fc8b0'],gr:'#2f4a3a',top:'#5a8a5a',bg:[['bg_marsh_far',.08,0],['bg_marsh_mid',.25,300],['bg_marsh_near',.5,170]],tk:['t_marsh_top','t_marsh_fill','p_marsh'],ph:96},
@@ -178,7 +178,7 @@ const MAPS=[
    [4380,385,170],[4530,300,150],[4400,215,150],[4550,130,150],[4710,150,290],
    [4860,385,170],[5010,300,150],[4880,215,150],[5030,130,150],
    [5640,385,150],[5900,315,150],[6620,385,130],[6700,300,120],[6620,215,120],[6700,130,150]],
-  obj:[{k:'ship',art:'npc_wren',x:190,to:0,s:.58,ly:-190,label:'The Starling · Captain Wren'},{k:'heal',art:RA('kettle')?'kettle':'',kettle:1,x:560,s:.7,fps:3,dy:4,ly:-176,steam:1,label:'Teakettle Boiler · heals'},{k:'ottilie',art:'npc_ottilie',x:830,s:.58,fps:.4,ly:-132,label:'Ottilie Spanner · Shop'},{k:'lamp',x:6780,y:130,ly:-118,label:'Stormglass Lamp'}]}
+  obj:[{k:'ship',art:'npc_wren',x:190,to:0,s:1,ly:-128,label:'The Starling · Captain Wren'},{k:'heal',art:RA('kettle')?'kettle':'',kettle:1,x:560,s:.7,fps:3,dy:4,ly:-176,steam:1,label:'Teakettle Boiler · heals'},{k:'ottilie',art:'npc_ottilie',x:830,s:1,fps:1/.6,ly:-104,label:'Ottilie Spanner · Shop'},{k:'lamp',x:6780,y:130,ly:-118,label:'Stormglass Lamp'}]}
 ];
 /* REGION TEMPLATE: to add a region, push one entry to MAPS:
    {name, w (width), spawn (x), music:'field'|'night'|'boss'|'town', shop:{name,note,tiers:[t..],bulk},
