@@ -4,6 +4,37 @@ Newest first. Written by Claude Code after each release (see CLAUDE.md). Release
 
 ---
 
+## 7 Dec 2026: Harbor Act 1 art complete + HUD without portrait (merge be47995)
+
+Section 19 (Region 4 Act 1) art, plus section 18.1 HUD change. Commits 4dcad8f, 528ac11, 65a8e00, f549645, b4047ea, a7c073b. All placeholders for Act 1 are now replaced.
+
+| Key | Group | Frames | Used for |
+|---|---|---|---|
+| `automaton_walk` / `_wind` / `_slam` | harbor1 | 2 / 1 / 1 | Rusted Automaton walk, wind-up, steam punch |
+| `jelly` | harbor1 | 3 | Storm Jelly float (2) + charged (1); soft squash in code |
+| `npc_wren` | core | 2 | Captain Wren; frame 2 = scarf gust (0.6 s every 3–5 s) |
+| `npc_ottilie` | harbor1 | 2 | Ottilie Spanner idle (~600 ms) |
+| `bg_wharf_far` / `bg_docks_far` / `bg_rig_far` / `bg_light_far` | harbor1 | 1 | far backgrounds, 540 tall |
+| `t_{wharf,docks,rig,light}_top` / `_fill` | harbor1 | 1 | ground tiles (96 wide) |
+| `p_{wharf,docks,rig,light}` | harbor1 | 1 | platforms (200 wide) |
+| `obj_starling` / `obj_dock_fence` | harbor1 | 1 / 1 | *Starling* airship (bobs 2–3 px, ~2 s) and its still dock fence; Courtyard right edge + Brassbell Wharf |
+| `kettle` | harbor1 | 3 | Teakettle Boiler steam loop, 250 ms per frame |
+| `obj_lamp` | harbor1 | 2 | Stormglass Lamp dark / lit |
+| `pet_sparrow` | core | 3 | Clockwork Sparrow flap 1-2-3-2 |
+| `ico_cog` | core | 1 | Brass Cog drop and icon |
+| `ico_t9_{saber,bow,wand,charm}` / `ico_t10_*` | core | 1 | Tidebrass (tier 9) and Stormglass (tier 10) gear icons |
+| `hud_frame` / `hud_frame_thesis` | core | 1 | rebuilt at 136×66 (was 178×66) |
+
+- Small sprites are nearest-neighbour downscaled and stored lossless.
+- Backgrounds: the gap above each image is filled from its top row; the lighthouse background gets a lamp glow after the Colossus is beaten (flicker), steady once the lamp is relit.
+- Platforms with a raised lip (docks, lighthouse) are drawn so their walkable top matches the collision line.
+- Code-drawn airship, kettle, lamp and kettle steam stay as fallbacks only when the art is missing.
+- **HUD:** round portrait removed, panel closed up (same scale). The gold/potion and quest lines below follow the panel width but stretch to fit wider text (e.g. big gold totals with "+3 stat pts").
+- **Deviations:**
+  - The sparrow, Wren, `ico_cog` and the tier 9/10 icons are in `core`, not `harbor1`: pets, Wren (also at the Courtyard dock) and items appear in every region.
+  - Lamp: lit as soon as the Colossus is beaten, with an occasional flicker until the lever is pulled; after that it stays lit and the beam sweeps.
+- **For the design side:** the Cloud Pearl icon is still wanted for Act 1.
+
 ## 7 Dec 2026: Gear Crab + Kite Gull art (merge 64ba061; commit 381b80d)
 
 Replaces the recoloured Chalk Golem and whitened Quill Bat placeholders.

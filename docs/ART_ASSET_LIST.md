@@ -198,7 +198,7 @@ Paste the template from section 1, then the subject line below.
 
 Design in the Game Bible, sections 3.4 and 5.3–5.4. No size budget; follow the section 8 size guide.
 
-**Act 1 is live with placeholders (c757fed).** Art group: `harbor1` (Act 2 will be `harbor2`). Keys waiting for art: `automaton_walk/_wind/_slam`, `jelly`, `npc_wren`, `npc_ottilie`, `pet_sparrow`, `kettle`, `ico_cog`, `bg_wharf_far`, `bg_docks_far`, `bg_rig_far`, `bg_light_far`, `t_{wharf,docks,rig,light}_top/_fill`, `p_{wharf,docks,rig,light}`, `ico_t9_*`, `ico_t10_*`. The *Starling* and the lamp are drawn in code and still need keys. Each one replaces its placeholder as soon as it is added with `tools/add_art.py`.
+**Act 1 art is complete (be47995).** Art group: `harbor1` (Act 2 will be `harbor2`); the Clockwork Sparrow, `ico_cog` and the tier 9/10 icons are in `core` because they show up in every region. Still wanted for Act 1: the Cloud Pearl icon.
 Add the matching line to every Region 4 prompt:
 - **Act 1:** *"Floating sky-port above a sea of clouds, airships and brass clockwork, bright teal and brass palette."* (Lighthouse: *"stormy night, rain, navy and lightning-yellow palette."*)
 - **Act 2:** *"Glowing world beneath a sea of clouds, coral and shipwrecks, deep indigo with coral pink and bioluminescent cyan."*
@@ -209,14 +209,14 @@ Add the matching line to every Region 4 prompt:
 1. ✅ **Brass Colossus**, sheet 1: idle 2, walk 2, piston wind-up, punch (7 Dec)
 2. ✅ **Brass Colossus**, sheet 2: steam-vent stomp, overcharge (coils crackling), furnace open, hurt (7 Dec)
 3. ✅ **Gear Crab + Kite Gull** (one row each) (7 Dec)
-4. **Rusted Automaton + Storm Jelly** (one row each)
-5. **Captain Wren + Ottilie** (one row each)
-6. **Brassbell Wharf** far background
-7. **Cogwind Docks** far background
-8. **Cloudsail Rigging** far background
-9. **Stormglass Lighthouse** far background
-10. **Act 1 tiles + platforms grid**
-11. **Act 1 objects grid:** *Starling* airship at the dock, Teakettle Boiler, lighthouse lamp (off/on), Brass Cog, Clockwork Sparrow
+4. ✅ **Rusted Automaton + Storm Jelly** (one row each)
+5. ✅ **Captain Wren + Ottilie** (one row each)
+6. ✅ **Brassbell Wharf** far background
+7. ✅ **Cogwind Docks** far background
+8. ✅ **Cloudsail Rigging** far background
+9. ✅ **Stormglass Lighthouse** far background
+10. ✅ **Act 1 tiles + platforms grid**
+11. ✅ **Act 1 objects grid:** *Starling* airship at the dock, Teakettle Boiler, lighthouse lamp (off/on), Brass Cog, Clockwork Sparrow
 
 *Act 2*
 12. **Tidecaller Kraken**, body/head sheet (idle 2, lunge, hurt) + **tentacle** sheet (rise, slam, sweep)
@@ -231,18 +231,18 @@ Add the matching line to every Region 4 prompt:
 21. **Act 2 objects grid:** Shell Spring, storm anchor (unplanted / planted), bubble lift, Cloud Pearl, Nimbus the whale calf
 
 *Both*
-22. **Gear icons grid:** Tidebrass, Stormglass, Coralsteel, Leviathan × Saber/Longbow/Wand/Charm (16 icons, two grids)
+22. **Gear icons grid:** (Tidebrass + Stormglass ✅ 7 Dec; Coralsteel + Leviathan still wanted) Tidebrass, Stormglass, Coralsteel, Leviathan × Saber/Longbow/Wand/Charm (16 icons, two grids)
 23. Optional: mid background layers for all 8 areas; effects (lightning bolt, tidal wave, steam vent, electric ring, spine burst, spectral anchor, lullaby notes). Wind, fog, currents and telegraph marks stay code-drawn.
 
 ### 4b.1 Act 1 monsters (~2–3× in-game size)
-- [ ] **Gear Crab**: chunky brass-and-copper crab with a gear-shaped shell · walk 2, **guard** 1 (claws raised), attack 1
-- [ ] **Kite Gull**: seagull with patched kite-cloth wings and a tiny pilot scarf · flap 3 + dive 1
-- [ ] **Rusted Automaton**: tall rusty clockwork sailor robot with a porthole face and steam pipes · walk 2, wind-up 1, punch/steam 1
-- [ ] **Storm Jelly**: glowing translucent jellyfish with yellow lightning inside · float 2 + charged 1 (used in both acts)
+- [x] **Gear Crab**: chunky brass-and-copper crab with a gear-shaped shell · walk 2, **guard** 1 (claws raised), attack 1 ✅ (merge 64ba061)
+- [x] **Kite Gull**: seagull with patched kite-cloth wings and a tiny pilot scarf · flap 3 + dive 1 ✅ (merge 64ba061)
+- [x] **Rusted Automaton**: tall rusty clockwork sailor robot with a porthole face and steam pipes · walk 2, wind-up 1, punch/steam 1 ✅ (be47995)
+- [x] **Storm Jelly**: glowing translucent jellyfish with yellow lightning inside · float 2 + charged 1 (used in both acts) ✅ (be47995)
 
 ### 4b.2 Act 1 boss: Brass Colossus
 Towering brass giant made from a lighthouse storm engine: piston arms, glowing orange furnace belly, lightning coils on the shoulders, the dark lighthouse lamp as its head.
-- [ ] idle 2 · walk 2 · piston wind-up 1 · punch 1 · vent stomp 1 · overcharge 1 (coils crackling) · furnace open 1 (weak point glowing) · hurt 1 (~300×300 frames)
+- [x] idle 2 · walk 2 · piston wind-up 1 · punch 1 · vent stomp 1 · overcharge 1 (coils crackling) · furnace open 1 (weak point glowing) · hurt 1 (~300×300 frames) ✅ (merge 9cea5d3)
 
 ### 4b.3 Act 2 monsters
 - [ ] **Reef Puffer**: round spotted pufferfish floating in the cloud-sea, cute and grumpy · waddle-float 2, **puffed** 1 (spiky ball), spine burst 1
@@ -256,26 +256,26 @@ Huge deep-sea kraken, barnacled teal skin, glowing yellow eyes, a black page stu
 - [ ] **Tentacle** (~120×300, drawn vertically): rise 1, slam 1 (curled on impact), sweep 1 (horizontal, ~300×100)
 
 ### 4b.5 NPCs (idle 2 frames)
-- [ ] **Captain Wren Halloway**: airship captain with flight goggles, a long red scarf and a navy captain's coat with brass buttons, confident pose
-- [ ] **Ottilie Spanner**: cheerful gnome tinkerer with a huge wrench, oil-smudged overalls and a backpack full of gears
+- [x] **Captain Wren Halloway**: airship captain with flight goggles, a long red scarf and a navy captain's coat with brass buttons, confident pose ✅ (be47995)
+- [x] **Ottilie Spanner**: cheerful gnome tinkerer with a huge wrench, oil-smudged overalls and a backpack full of gears ✅ (be47995)
 - [ ] **Old Barnaby Finch**: old lighthouse keeper with a big white beard, yellow oilskin coat and a pipe blowing bubbles
 - [ ] **Nerissa**: young cloud-diver girl in a brass diving helmet with the visor up and a patched diving suit, holding a lantern
 
 ### 4b.6 Objects
-- [ ] **Skyward Dock / *Starling* airship**: small academy airship with a starry balloon, moored at a wooden dock · 2-frame bob (Courtyard right edge + all Harbor hubs)
-- [ ] **Teakettle Boiler**: giant brass kettle with steam puffs (heals) · 3-frame loop
-- [ ] **Lighthouse lamp**: big brass lantern, 2 frames (dark / lit)
+- [x] **Skyward Dock / *Starling* airship**: small academy airship with a starry balloon, moored at a wooden dock · 2-frame bob (Courtyard right edge + all Harbor hubs) ✅ (be47995)
+- [x] **Teakettle Boiler**: giant brass kettle with steam puffs (heals) · 3-frame loop ✅ (be47995)
+- [x] **Lighthouse lamp**: big brass lantern, 2 frames (dark / lit) ✅ (be47995)
 - [ ] **Shell Spring**: giant open clamshell pool with a glowing pearl (heals) · 3-frame shimmer loop
 - [ ] **Storm anchor**: big iron anchor with a glowing rune, 2 frames (floating loose / planted and glowing)
 - [ ] **Bubble lift**: large shimmering bubble · 2 frames (float, pop)
-- [ ] **Brass Cog** and **Cloud Pearl** item icons
+- [ ] **Brass Cog** and **Cloud Pearl** item icons · Brass Cog ✅ (`ico_cog`, be47995); Cloud Pearl still wanted
 
 ### 4b.7 Backgrounds (far 540 tall, up to ~3,000 px wide · mid optional with empty sky)
 *Act 1*
-- [ ] **Brassbell Wharf**: busy dock town on floating islands, moored airships, sea of clouds, daytime
-- [ ] **Cogwind Docks**: long piers, giant turning gears, cranes, cloud-sea
-- [ ] **Cloudsail Rigging**: huge airship masts and billowing sails seen from among the rigging, bright sky
-- [ ] **Stormglass Lighthouse**: tall glass-topped lighthouse in a storm, dark clouds, rain, lightning
+- [x] **Brassbell Wharf**: busy dock town on floating islands, moored airships, sea of clouds, daytime ✅ (be47995)
+- [x] **Cogwind Docks**: long piers, giant turning gears, cranes, cloud-sea ✅ (be47995)
+- [x] **Cloudsail Rigging**: huge airship masts and billowing sails seen from among the rigging, bright sky ✅ (be47995)
+- [x] **Stormglass Lighthouse**: tall glass-topped lighthouse in a storm, dark clouds, rain, lightning ✅ (be47995)
 *Act 2*
 - [ ] **Driftwood Outpost**: a cosy camp built on a giant wrecked airship hull floating in a glowing indigo cloud-sea, lanterns and hammocks
 - [ ] **Undertow Reef**: glowing coral forests and kelp drifting in cloud-sea, light rays from above
@@ -283,20 +283,20 @@ Huge deep-sea kraken, barnacled teal skin, glowing yellow eyes, a black page stu
 - [ ] **The Maelstrom Eye**: a huge spiralling storm wall around a calm centre, lightning in the clouds, wreckage circling
 
 ### 4b.8 Tiles and platforms
-- [ ] Wharf: wooden boardwalk · crate-stack platform
-- [ ] Docks: wet planks with iron bolts · hanging cargo platform
-- [ ] Rigging: wooden deck · rope-bridge / yardarm platform
-- [ ] Lighthouse: wet stone with brass trim · iron gantry platform
+- [x] Wharf: wooden boardwalk · crate-stack platform ✅ (be47995)
+- [x] Docks: wet planks with iron bolts · hanging cargo platform ✅ (be47995)
+- [x] Rigging: wooden deck · rope-bridge / yardarm platform ✅ (be47995)
+- [x] Lighthouse: wet stone with brass trim · iron gantry platform ✅ (be47995)
 - [ ] Outpost: weathered hull planks · hammock-net platform
 - [ ] Reef: coral rock · giant clam / coral shelf platform
 - [ ] Graveyard: broken tilted deck planks · floating mast platform
 - [ ] Maelstrom Eye: storm-worn wreck deck · drifting debris platform
 
 ### 4b.9 Pets and gear icons
-- [ ] **Clockwork Sparrow**: little brass wind-up sparrow with a key on its back · 3-frame flap
+- [x] **Clockwork Sparrow**: little brass wind-up sparrow with a key on its back · 3-frame flap ✅ (be47995)
 - [ ] **Nimbus**: a tiny fluffy cloud-whale calf, white and pale blue, happy face, little water-spout puff · 3-frame float
-- [ ] **Tidebrass** (Saber, Longbow, Wand, Charm): polished brass with sea-wave engravings
-- [ ] **Stormglass** (Saber, Longbow, Wand, Charm): teal glass with trapped lightning
+- [x] **Tidebrass** (Saber, Longbow, Wand, Charm): polished brass with sea-wave engravings ✅ (be47995)
+- [x] **Stormglass** (Saber, Longbow, Wand, Charm): teal glass with trapped lightning ✅ (be47995)
 - [ ] **Coralsteel** (Saber, Longbow, Wand, Charm): coral-pink metal with shell inlays
 - [ ] **Leviathan** (Saber, Longbow, Wand, Charm): deep-blue scaled metal with a glowing yellow eye gem
 

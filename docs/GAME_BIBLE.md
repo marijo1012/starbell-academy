@@ -849,7 +849,7 @@ Written in full as a two-act region (Lv 40–60): section 3.4, 5, 5.3–5.4, 7, 
 
 Two-act region, Lv 40–60. Build Act 1 and Act 2 as two releases if that's easier (Act 1 first). Use recoloured placeholders until Mario's art arrives (Art Asset List section 4b). New art goes in a `harbor` group (or `harbor1` / `harbor2` if the code chat prefers splitting by act).
 
-**Act 1 (Lv 40–50)** `LIVE` (c757fed) (items 1–8; plus the Act 1 parts of 16–20: Harbor drops tier 8–9 / Colossus 10, ~17–19 kills per level, Colossus Boss Rush wave, Full Steam). Quest EXP set to 3k–20k (see release notes).
+**Act 1 (Lv 40–50)** `LIVE` (c757fed) · all Act 1 art in (be47995) (items 1–8; plus the Act 1 parts of 16–20: Harbor drops tier 8–9 / Colossus 10, ~17–19 kills per level, Colossus Boss Rush wave, Full Steam). Quest EXP set to 3k–20k (see release notes).
 1. **Skyward Dock** in the Courtyard (appears after the Shadow is defeated; opens at Lv 40) and *Starling* airship travel; Harbor areas on the World Map.
 2. **Brassbell Wharf:** Teakettle Boiler (heal), Captain Wren (dialogue + story), Ottilie (dialogue, then shop: Tier 9–10, Shard ×10, potion/ether packs).
 3. **Fields:** Cogwind Docks (Lv 42), Cloudsail Rigging (Lv 46, tall vertical layout), Stormglass Lighthouse (Lv 48).
@@ -894,7 +894,7 @@ Grand Bellwarden · Lv 47   ← class/title + level (gold trim after Thesis)
 [SP bar]
 [EXP bar]
 ```
-- **No portrait (Dec 2026):** the round character portrait was removed from the info panel and the panel closed up (frame 136×66 instead of 178×66, same scale). The gold/potion and quest lines below stretch to fit their text when it is wider than the panel.
+- **No portrait** `LIVE` (be47995): the round character portrait was removed from the info panel and the panel closed up (frame 136×66 instead of 178×66, same scale). The gold/potion and quest lines below stretch to fit their text when it is wider than the panel.
 - **Nameplate:** the name floats above the character in small white text with a dark outline; a worn «Title» sits under it (titles already show there today).
 - **Also show the name** in save slots, the Playtest Report code (`name=…`), dialogue where NPCs address you ("Welcome back, Mira!" in Lumen/Quillon/Wren lines where it fits) and the Thesis scene ("Congratulations, Professor Quill!" uses the surname or the full name).
 - **Rename:** Settings → Rename. First rename free, after that **10,000 gold** each.
