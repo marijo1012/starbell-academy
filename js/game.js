@@ -74,8 +74,8 @@ boss:{hpM:25,atkM:1.2,expM:25,goldM:10,ai:'boss',isBoss:1,lvl:18,wake:'The old b
  shadow:{ai:'boss',skin:'shade',isBoss:1,lvl:40,w:90,h:118,spd:95,ms:.52,hpM:70,atkM:1.3,expM:60,goldM:60,names:["The Headmaster's Shadow"],wake:'The cracked bell seal flares violet… the Headmaster\'s Shadow rises!',dmsg:'The Shadow shrieks as the bell seal flares… and a single black page tears free and flies upward.',pals:[{s:'#2a1a4a',h:'#4a3a7a',e:'#c98aff',m:'#140c28',g:'#8a4ad6',c:'#8a80c0'}],rows:[BO],sc:4},
  crab:{ai:'crab',skin:'crab',w:52,h:46,spd:62,ms:1,hpM:1.5,atkM:1,expM:1.3,goldM:1.2,names:['Gear Crab'],pals:[{k:'#d9a441',e:'#5ad1c6',l:'#8a5a2a'}],rows:[GO]},
  gull:{ai:'gull',skin:'gull',w:52,h:34,spd:150,fly:1,lvb:1,ms:1,hpM:.8,atkM:1.05,expM:1.2,goldM:1.1,names:['Kite Gull'],pals:[{w:'#f3e7c9',b:'#ffffff',e:'#2a2030'}],rows:BA},
- automaton:{ai:'golem',skin:'automaton',w:52,h:72,spd:44,lvb:2,ms:.45,hpM:2.6,atkM:1.4,expM:2.6,goldM:2.4,drop:.16,vent:1,names:['Rusted Automaton'],pals:[{k:'#a0522d',e:'#ffd36a',l:'#6a3a20'}],rows:[GO]},
- jelly:{ai:'jelly',skin:'jelly',w:46,h:46,spd:46,fly:1,ms:.27,hpM:1,atkM:1,expM:1.3,goldM:1.2,names:['Storm Jelly'],pals:[{w:'#6ff2ff',b:'#ffe45c',e:'#1d2a4a'}],rows:BA},
+ automaton:{ai:'golem',skin:'automaton',w:44,h:80,spd:44,lvb:2,ms:1,hpM:2.6,atkM:1.4,expM:2.6,goldM:2.4,drop:.16,vent:1,names:['Rusted Automaton'],pals:[{k:'#a0522d',e:'#ffd36a',l:'#6a3a20'}],rows:[GO]},
+ jelly:{ai:'jelly',skin:'jelly',w:46,h:46,spd:46,fly:1,ms:1,hpM:1,atkM:1,expM:1.3,goldM:1.2,names:['Storm Jelly'],pals:[{w:'#6ff2ff',b:'#ffe45c',e:'#1d2a4a'}],rows:BA},
  colossus:{ai:'boss',skin:'colossus',isBoss:1,lvl:50,w:140,h:270,spd:70,ms:1,hpM:91,atkM:1.3,expM:60,goldM:60,names:['Brass Colossus'],wake:'Steam hisses across the deck… the Brass Colossus lurches awake!',dmsg:'The Colossus grinds to a halt. The lighthouse lamp blazes back to life!',pals:[{s:'#8a6a2a',h:'#d9a441',e:'#ff8a3d',m:'#3a2a10',g:'#ffe45c',c:'#f3e7c9'}],rows:[BO],sc:4},
  mirror:{ai:'mirror',w:30,h:60,spd:170,names:['Your Shadow'],hpM:1,atkM:1,expM:0,goldM:0,pals:[{g:'#000',l:'#222',e:'#c98aff',m:'#000',d:'#111'}],rows:[SL]}
 };
@@ -115,8 +115,8 @@ let LOADING=0;function needMap(i,fn){const gs=mapGroups(i);if(gs.every(gReady)){
  const wp=paused;paused=true;loadWithBar(gs,'Loading '+MAPS[i].name+'…').then(()=>{LOADING=0;paused=wp;fn();prefetchFrom(i)})}
 function whiteOf(k){if(WIMG[k])return WIMG[k];const im=IMG[k],c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);return WIMG[k]=c}
 /* animation smoothness: per-key frame sequences, code breathing, squash/stretch hook (XF) */
-const SEQ={warden_walk:{f:[1,2,3,4]},pet_moth:{f:[0,1,2,1]},
- shop:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:5,dur:.12,seed:3}},ranger_idle:{f:[0],bob:1.5},pet_grimoire:{f:[0],bob:3,per:2.2},
+const SEQ={warden_walk:{f:[1,2,3,4]},pet_moth:{f:[0,1,2,1]},pet_sparrow:{f:[0,1,2,1]},
+ shop:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:5,dur:.12,seed:3}},npc_wren:{f:[0],ev:{fr:1,lo:3,hi:5,dur:.6,seed:4}},ranger_idle:{f:[0],bob:1.5},pet_grimoire:{f:[0],bob:3,per:2.2},
  /* ev: an extra frame shown now and then: every lo..hi seconds for dur seconds (mage blink, Pip's wave) */
  mage_idle:{f:[0],bob:1.5,ev:{fr:1,lo:3,hi:4,dur:.16,seed:1}},npc_pets:{f:[0],ev:{fr:1,lo:4,hi:6,dur:1.3,seed:2,near:1}}};
 let PIPW=-9,PIPN=false;
@@ -145,7 +145,7 @@ const MAPS=[
   {name:'Hall of Whispering Books',x0:2700,x1:4700,lv:2,fb:2,mobs:['slime','bat','golem','bat'],cap:14,dlv:10,sky:['#2e2140','#5d3f56'],gr:'#5a3b2a',top:'#b07a40',bg:[['bg_lib_far',.12,0],['bg_lib_mid',.42,290]],tk:['t_lib_top','t_lib_fill','p_lib']},
   {name:'Old Bell Tower',x0:4700,x1:6200,lv:3,fb:3,mobs:['bat'],cap:4,dlv:16,boss:'boss',bx:5900,rec:'Boss area · recommended Lv 15+',sky:['#1e1640','#8a4a7a'],gr:'#433d52',top:'#7a7390',bg:[['bg_tower_far',.06,0],['bg_tower_mid',.22,260],['bg_tower_near',.55,190]],tk:['t_tower_top','t_tower_fill','p_tower']}],
   plats:[[1050,385,160],[1300,315,140],[1560,385,180],[1900,330,160],[2200,390,200],[2460,320,140],[2860,380,180],[3110,305,160],[3360,375,200],[3660,300,160],[3960,380,180],[4260,320,200],[4900,375,150],[5180,300,160],[5470,375,150]],
-  obj:[{k:'warp',x:50,to:1,tx:160,lv:20,label:'Lantern Gate · Lv 20+'},{k:'warp',x:5300,to:3,tx:160,lv:30,key:1,stair:1,ly:-150,label:'Sealed Stair · Lv 30 + Moonstone Key'},{k:'deco',art:'board',x:150,s:.62,ly:-96,label:'Gardens → Library → Bell Tower'},{k:'heal',art:'fountain',x:470,s:.78,fps:5,dy:4,ly:-104,label:'Fountain · rest here to heal'},{k:'shop',art:'shop',x:735,s:.58,fps:1/3,label:'Shopkeeper · Shop'},{k:'dock',art:'npc_wren',x:845,to:5,lv:40,s:.58,ly:-190,cond:()=>shadowDone(),label:'Skyward Dock · Lv 40'}]},
+  obj:[{k:'warp',x:50,to:1,tx:160,lv:20,label:'Lantern Gate · Lv 20+'},{k:'warp',x:5300,to:3,tx:160,lv:30,key:1,stair:1,ly:-150,label:'Sealed Stair · Lv 30 + Moonstone Key'},{k:'deco',art:'board',x:150,s:.62,ly:-96,label:'Gardens → Library → Bell Tower'},{k:'heal',art:'fountain',x:470,s:.78,fps:5,dy:4,ly:-104,label:'Fountain · rest here to heal'},{k:'shop',art:'shop',x:735,s:.58,fps:1/3,label:'Shopkeeper · Shop'},{k:'dock',art:'npc_wren',x:845,to:5,lv:40,s:1,ly:-128,cond:()=>shadowDone(),label:'Skyward Dock · Lv 40'}]},
  {name:'Lanternfall Village',w:6400,spawn:300,music:'night',shop:{name:"Marlo's Lantern Outfitter",note:'Lanternfall gear is only sold here.',tiers:[5,6],bulk:1},zones:[
   {name:'Lanternfall Village',x0:0,x1:1100,lv:0,safe:1,sky:['#3a2a5a','#ff9e6a'],gr:'#5a4636',top:'#c8a46a',bg:[['bg_vil_far',.12,0],['bg_vil_mid',.35,300]],tk:['t_vil_top','t_vil_fill','p_vil']},
   {name:'Mistveil Marsh',x0:1100,x1:3400,mobs:['frog','wisp','frog'],cap:14,dlv:22,sky:['#2a4a4a','#9fc8b0'],gr:'#2f4a3a',top:'#5a8a5a',bg:[['bg_marsh_far',.08,0],['bg_marsh_mid',.25,300],['bg_marsh_near',.5,170]],tk:['t_marsh_top','t_marsh_fill','p_marsh'],ph:96},
@@ -168,17 +168,17 @@ const MAPS=[
   {name:'The Sealed Vault',x0:0,x1:1700,trial:1,mobs:[],cap:0,dlv:40,sky:['#0c0820','#3a1a5a'],gr:'#1a1030',top:'#8a4ad6',bg:[['bg_vlt_far',.06,0],['bg_vlt_mid',.22,285]],tk:['t_vlt_top','t_vlt_fill','p_vlt']}],
   plats:[[560,370,160],[1100,370,160]],obj:[{k:'texit',x:60,label:'Leave the trial'}]}
  ,{id:'harbor1',name:'Clocktide Harbor',w:6900,spawn:340,music:'field',dcap:9,shop:{name:"Ottilie's Tinkery",note:'Harbor gear is only sold here. Mind the blue lever.',tiers:[9,10],bulk:1,shard10:1},zones:[
-  {name:'Brassbell Wharf',x0:0,x1:1100,safe:1,fb:'wharf',sky:['#5ad1c6','#f3e7c9'],gr:'#6a4a2a',top:'#b8864a',bg:RA('bg_wharf_far')?[['bg_wharf_far',.12,0]]:null,tk:['t_wharf_top','t_wharf_fill','p_wharf']},
-  {name:'Cogwind Docks',x0:1100,x1:3300,mobs:['crab','gull','crab'],cap:14,dlv:42,fb:'docks',sky:['#3fb8b0','#d9f2ea'],gr:'#4a3420',top:'#8a6a44',bg:RA('bg_docks_far')?[['bg_docks_far',.12,0]]:null,tk:['t_docks_top','t_docks_fill','p_docks']},
-  {name:'Cloudsail Rigging',x0:3300,x1:5500,mobs:['gull','automaton','jelly'],cap:14,dlv:46,fb:'rig',gust:1,sky:['#7cd6ff','#f3e7c9'],gr:'#5a3a22',top:'#a87a4a',bg:RA('bg_rig_far')?[['bg_rig_far',.12,0]]:null,tk:['t_rig_top','t_rig_fill','p_rig']},
-  {name:'Stormglass Lighthouse',x0:5500,x1:6900,mobs:['jelly','automaton'],cap:5,dlv:48,fb:'light',storm:1,boss:'colossus',bx:6250,rec:'Boss area · recommended Lv 48+',sky:['#0f1630','#2f4468'],gr:'#2a3040',top:'#6a7890',bg:RA('bg_light_far')?[['bg_light_far',.06,0]]:null,tk:['t_light_top','t_light_fill','p_light']}],
+  {name:'Brassbell Wharf',x0:0,x1:1100,safe:1,fb:'wharf',sky:['#5ad1c6','#f3e7c9'],gr:'#6a4a2a',top:'#b8864a',bg:RA('bg_wharf_far')?[['bg_wharf_far',.12,0,37]]:null,tk:['t_wharf_top','t_wharf_fill','p_wharf']},
+  {name:'Cogwind Docks',x0:1100,x1:3300,mobs:['crab','gull','crab'],cap:14,dlv:42,fb:'docks',sky:['#3fb8b0','#d9f2ea'],gr:'#4a3420',top:'#8a6a44',bg:RA('bg_docks_far')?[['bg_docks_far',.12,0,52]]:null,tk:['t_docks_top','t_docks_fill','p_docks']},
+  {name:'Cloudsail Rigging',x0:3300,x1:5500,mobs:['gull','automaton','jelly'],cap:14,dlv:46,fb:'rig',gust:1,sky:['#7cd6ff','#f3e7c9'],gr:'#5a3a22',top:'#a87a4a',bg:RA('bg_rig_far')?[['bg_rig_far',.12,0,44]]:null,tk:['t_rig_top','t_rig_fill','p_rig']},
+  {name:'Stormglass Lighthouse',x0:5500,x1:6900,mobs:['jelly','automaton'],cap:5,dlv:48,fb:'light',storm:1,boss:'colossus',bx:6250,rec:'Boss area · recommended Lv 48+',sky:['#0f1630','#2f4468'],gr:'#2a3040',top:'#6a7890',bg:RA('bg_light_far')?[['bg_light_far',.06,0,90]]:null,tk:['t_light_top','t_light_fill','p_light']}],
   plats:[[1250,385,160],[1520,315,150],[1800,385,180],[2100,320,160],[2400,390,190],[2700,320,150],[3000,385,170],
    [3420,385,170],[3570,300,150],[3440,215,150],[3590,130,150],[3750,150,290],
    [3900,385,170],[4050,300,150],[3920,215,150],[4070,130,150],[4230,150,290],
    [4380,385,170],[4530,300,150],[4400,215,150],[4550,130,150],[4710,150,290],
    [4860,385,170],[5010,300,150],[4880,215,150],[5030,130,150],
    [5640,385,150],[5900,315,150],[6620,385,130],[6700,300,120],[6620,215,120],[6700,130,150]],
-  obj:[{k:'ship',art:'npc_wren',x:190,to:0,s:.58,ly:-190,label:'The Starling · Captain Wren'},{k:'heal',art:RA('kettle')?'kettle':'',kettle:1,x:560,s:.7,fps:3,dy:4,ly:-176,steam:1,label:'Teakettle Boiler · heals'},{k:'ottilie',art:'npc_ottilie',x:830,s:.58,fps:.4,ly:-132,label:'Ottilie Spanner · Shop'},{k:'lamp',x:6780,y:130,ly:-118,label:'Stormglass Lamp'}]}
+  obj:[{k:'ship',art:'npc_wren',x:190,to:0,s:1,ly:-128,label:'The Starling · Captain Wren'},{k:'heal',art:RA('kettle')?'kettle':'',kettle:1,x:560,s:1,fps:4,dy:4,ly:-176,steam:!RA('kettle'),label:'Teakettle Boiler · heals'},{k:'ottilie',art:'npc_ottilie',x:830,s:1,fps:1/.6,ly:-104,label:'Ottilie Spanner · Shop'},{k:'lamp',x:6780,y:130,ly:-118,label:'Stormglass Lamp'}]}
 ];
 /* REGION TEMPLATE: to add a region, push one entry to MAPS:
    {name, w (width), spawn (x), music:'field'|'night'|'boss'|'town', shop:{name,note,tiers:[t..],bulk},
@@ -469,35 +469,26 @@ const JOY={x:0,y:0,id:null,up:0,dn:0};
  JOY.rest=rest;z.addEventListener('pointermove',e=>{if(e.pointerId===JOY.id)mv(e)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>z.addEventListener(t,end))})();
 
 /* ---------- 18. player experience pass ---------- */
-/* HUD panel v2: hud_frame 178x66 in its own overlay canvas at a whole number of device pixels per art pixel (hud_layout.json) */
-const HB={p:null,hp:0,tr:0,sp:0,ex:0,t:0,hold:0},HPC={},HUDL={w:380,h:132};
-function hudHead(){const k=lookKey(spk()+'_idle');if(HPC[k])return HPC[k];const im=IMG[k],m=MAN[k],c=document.createElement('canvas');c.width=34;c.height=31;if(!im||!m)return c;
- const t=document.createElement('canvas');t.width=m.fw;t.height=m.fh;const tg=t.getContext('2d');tg.drawImage(im,0,0,m.fw,m.fh,0,0,m.fw,m.fh);let y0=m.fh,y1=0,sx=0,sn=0;
- try{const d=tg.getImageData(0,0,m.fw,m.fh).data;for(let y=0;y<m.fh;y++)for(let x=0;x<m.fw;x++)if(d[(y*m.fw+x)*4+3]>40){if(y<y0)y0=y;if(y>y1)y1=y}
-  const lim=y0+(y1-y0)*.3;for(let y=y0;y<lim;y++)for(let x=0;x<m.fw;x++)if(d[(y*m.fw+x)*4+3]>40){sx+=x;sn++}}catch(e){y0=0;y1=m.fh}
- const pre=k.split('_')[0],HO={mage:[.5,.16],scholar:[.5,.14],prof:[.5,.2]}[pre]||[.46,-.03],h=y1-y0,Sw=h*HO[0],Sh=Sw*31/34,cx=sn?sx/sn:m.fw/2,g=c.getContext('2d');g.imageSmoothingEnabled=false;
- /* nearest-neighbour downscale, sampled once: each output pixel takes the source pixel at its centre */
- try{const src=tg.getImageData(0,0,m.fw,m.fh).data,out=g.createImageData(34,31);for(let y=0;y<31;y++)for(let x=0;x<34;x++){const sxp=Math.floor(cx-Sw/2+(x+.5)*Sw/34),syp=Math.floor(y0+h*HO[1]+(y+.5)*Sh/31),o=(y*34+x)*4;if(sxp<0||syp<0||sxp>=m.fw||syp>=m.fh)continue;const q=(syp*m.fw+sxp)*4;out.data[o]=src[q];out.data[o+1]=src[q+1];out.data[o+2]=src[q+2];out.data[o+3]=src[q+3]}g.putImageData(out,0,0)}catch(e){}
- return HPC[k]=c}
+/* HUD panel v2: hud_frame 136x66 (portrait removed) in its own overlay canvas at a whole number of device pixels per art pixel (hud_layout.json) */
+const HB={p:null,hp:0,tr:0,sp:0,ex:0,t:0,hold:0},HUDL={w:380,h:132};
 function hbar(g,x,y,w,h,f,tr,col,lab,num){f=clamp(f,0,1);tr=clamp(tr,0,1);g.fillStyle='#0d0a1a';g.fillRect(x,y,w,h);
  if(tr>f){g.fillStyle='#ffe3e8';g.fillRect(x+Math.round(w*f),y,Math.round(w*(tr-f)),h)}
  const fw=Math.round(w*f);if(fw>0){g.fillStyle=col;g.fillRect(x,y,fw,h);g.fillStyle='#ffffff55';g.fillRect(x,y,fw,1);g.fillStyle='#ffffffcc';g.fillRect(x+fw-1,y,1,h)}
  if(lab){const fs=h>=7?6:5;g.font='700 '+fs+'px "Starbell","StarbellNum",monospace';g.lineWidth=1.6;g.lineJoin='round';g.strokeStyle='#120e24';g.textAlign='left';const by=y+h-1;g.strokeText(lab,x+2,by);g.fillStyle='#fff';g.fillText(lab,x+2,by);
   if(num){g.textAlign='right';g.strokeText(num,x+w-2,by);g.fillText(num,x+w-2,by)}g.textAlign='left'}}
 function hudPanel(){const hc=$('hudCv');if(!hc)return;const r=cv.getBoundingClientRect(),fsc=r.width/W,dpr=window.devicePixelRatio||1,kd=Math.max(1,Math.round(2*fsc*dpr));
- if(hc.width!==178*kd){hc.width=178*kd;hc.height=66*kd}hc.style.width=(178*kd/dpr)+'px';hc.style.height=(66*kd/dpr)+'px';hc.style.left=Math.round(r.left+8*fsc)+'px';hc.style.top=Math.round(r.top+8*fsc)+'px';hc.style.display='block';
- HUDL.w=178*kd/dpr/fsc;HUDL.h=66*kd/dpr/fsc;
- const g=hc.getContext('2d');g.setTransform(kd,0,0,kd,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,178,66);
+ if(hc.width!==136*kd){hc.width=136*kd;hc.height=66*kd}hc.style.width=(136*kd/dpr)+'px';hc.style.height=(66*kd/dpr)+'px';hc.style.left=Math.round(r.left+8*fsc)+'px';hc.style.top=Math.round(r.top+8*fsc)+'px';hc.style.display='block';
+ HUDL.w=136*kd/dpr/fsc;HUDL.h=66*kd/dpr/fsc;
+ const g=hc.getContext('2d');g.setTransform(kd,0,0,kd,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,136,66);
  const fk=P.thesis&&IMG.hud_frame_thesis?'hud_frame_thesis':'hud_frame',fi=IMG[fk];
  const dt=clamp(T-HB.t,0,.1);HB.t=T;const hp=clamp(P.hp/S.mhp,0,1),sp=clamp(P.sp/S.msp,0,1),ex=P.lv>=LVCAP?1:clamp(P.exp/need(P.lv),0,1);
  if(HB.p!==P){HB.p=P;HB.hp=HB.tr=hp;HB.sp=sp;HB.ex=ex}
  if(hp<HB.hp-.001&&HB.tr<=HB.hp+.001)HB.hold=.35;HB.hp+=(hp-HB.hp)*Math.min(1,dt*12);HB.sp+=(sp-HB.sp)*Math.min(1,dt*12);HB.ex+=(ex-HB.ex)*Math.min(1,dt*8);
  if(HB.tr<HB.hp)HB.tr=HB.hp;else{HB.hold-=dt;if(HB.hold<=0)HB.tr=Math.max(HB.hp,HB.tr-dt*.9)}
  if(fi)g.drawImage(fi,0,0);
- g.save();g.beginPath();g.arc(24.5,32.5,18,0,7);g.clip();g.drawImage(hudHead(),8,16);g.restore();
- hbar(g,52,30,116,7,HB.hp,HB.tr,'#e0485e','HP',Math.ceil(P.hp)+' / '+S.mhp);hbar(g,52,40,116,7,HB.sp,0,'#4f8ff0','SP',Math.floor(P.sp)+' / '+S.msp);hbar(g,52,50,116,5,HB.ex,0,'#6ad08a','EXP',(ex*100).toFixed(1)+'%');
- g.textAlign='left';g.font='700 10px "Starbell","StarbellNum",monospace';{const ws=pname().split(' ');const nw=ws.reduce((a,w)=>a+g.measureText(w).width,0)+(ws.length-1)*4,sc=Math.min(1,116/nw);g.fillStyle='#28214c';g.fillRect(50,8,Math.round(nw*sc)+4,6);g.lineWidth=2;g.lineJoin='round';g.strokeStyle='#120e24';let nx=52;for(const w of ws){const ww=g.measureText(w).width*sc;g.strokeText(w,nx,13,ww);g.fillStyle='#f6ecd2';g.fillText(w,nx,13,ww);nx+=ww+4*sc}}
- g.font='600 7px "Starbell","StarbellNum",monospace';g.fillStyle='#f2c14e';g.fillText(title()+' · Lv '+P.lv,52,24,116)}
+ hbar(g,10,30,116,7,HB.hp,HB.tr,'#e0485e','HP',Math.ceil(P.hp)+' / '+S.mhp);hbar(g,10,40,116,7,HB.sp,0,'#4f8ff0','SP',Math.floor(P.sp)+' / '+S.msp);hbar(g,10,50,116,5,HB.ex,0,'#6ad08a','EXP',(ex*100).toFixed(1)+'%');
+ g.textAlign='left';g.font='700 10px "Starbell","StarbellNum",monospace';{const ws=pname().split(' ');const nw=ws.reduce((a,w)=>a+g.measureText(w).width,0)+(ws.length-1)*4,sc=Math.min(1,116/nw);g.fillStyle='#28214c';g.fillRect(8,8,Math.round(nw*sc)+4,6);g.lineWidth=2;g.lineJoin='round';g.strokeStyle='#120e24';let nx=10;for(const w of ws){const ww=g.measureText(w).width*sc;g.strokeText(w,nx,13,ww);g.fillStyle='#f6ecd2';g.fillText(w,nx,13,ww);nx+=ww+4*sc}}
+ g.font='600 7px "Starbell","StarbellNum",monospace';g.fillStyle='#f2c14e';g.fillText(title()+' · Lv '+P.lv,10,24,116)}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FN=['Pip','Mira','Tobin','Juno','Ada','Rook','Wren','Lark','Nell','Ivo','Theo','Bree','Cass','Oren','Fern','Hugo','Lumi','Sable','Kit','Remy','Elsa','Rafi'];
 const LN=['Ashwick','Quill','Starling','Brightbell','Inkwell','Hollow','Moss','Thistle','Larkspur','Gale','Ember','Frost','Vale','Penrose','Bramble','Crisp','Dunmore','Fable'];
@@ -862,7 +853,8 @@ function useLamp(){if(P.lamp){say([{t:'The Stormglass lamp burns bright. Far bel
  if(!colossusDone()){msg('The lamp is cold and dark. The storm engine that powered it has gone… walkabout.','#ffb0b0');return}
  P.lamp=1;qCheck();sfx('chest');shake=.3;save();scene('lamp',[{t:'You heave the big brass lever. The Stormglass lamp roars to life, and its beam cuts straight down through the clouds…'},{t:'Far, far below, something blinks. A giant yellow eye.'},{who:WREN,art:WA,t:"(over the voice-pipe) That's no seagull. We're going down there."}])}
 /* drawing: airship, lamp, monster overlays, gusts, code backgrounds and tiles */
-function drawAirship(x,y){const b=Math.round(Math.sin(T*1.6)*3);y+=b;ctx.save();
+function drawAirship(x,y){if(IMG.obj_starling&&IMG.obj_dock_fence){const b=Math.round(Math.sin(T*Math.PI)*2.5);fr('obj_dock_fence',0,x+129,FLOOR,1);fr('obj_starling',0,x,FLOOR-13+b,1);return}
+ const b=Math.round(Math.sin(T*1.6)*3);y+=b;ctx.save();
  ctx.strokeStyle='#5a3a22';ctx.lineWidth=2;for(const o of [-50,-18,18,50]){ctx.beginPath();ctx.moveTo(x+o*.9,y-92);ctx.lineTo(x+o*.6,y-38);ctx.stroke()}
  ctx.fillStyle='#24205a';ctx.beginPath();ctx.ellipse(x,y-130,92,48,0,0,7);ctx.fill();ctx.fillStyle='#3a3480';ctx.beginPath();ctx.ellipse(x-8,y-140,78,34,0,0,7);ctx.fill();
  ctx.fillStyle='#f2c14e';for(let k=0;k<7;k++){const sx=x-60+k*20+(k%2)*4,sy=y-150+((k*37)%30);ctx.fillRect(sx-1,sy-4,3,9);ctx.fillRect(sx-4,sy-1,9,3)}
@@ -871,14 +863,17 @@ function drawAirship(x,y){const b=Math.round(Math.sin(T*1.6)*3);y+=b;ctx.save();
  ctx.fillStyle='#f3e7c9';for(let k=0;k<4;k++){ctx.beginPath();ctx.arc(x-42+k*28,y-22,5,0,7);ctx.fill()}ctx.fillStyle='#d9a441';ctx.beginPath();ctx.moveTo(x+78,y-40);ctx.lineTo(x+104,y-50);ctx.lineTo(x+86,y-30);ctx.fill();
  ctx.fillStyle='#c8423a';ctx.fillRect(x+66,y-74,3,34);ctx.beginPath();ctx.moveTo(x+69,y-74);ctx.lineTo(x+92+Math.sin(T*4)*3,y-68);ctx.lineTo(x+69,y-62);ctx.fill();
  ctx.fillStyle='#8a6a44';ctx.fillRect(x-100,FLOOR-14-b*0,60,8);ctx.restore()}
-function drawLamp(sx,y){ctx.save();const lit=!!P.lamp,col=colossusDone();ctx.fillStyle='#3a3a4a';ctx.fillRect(sx-30,y-14,60,14);ctx.fillStyle='#d9a441';ctx.fillRect(sx-24,y-84,48,70);ctx.fillStyle=lit?'#fff6b0':col&&Math.sin(T*9)>.6?'#a08a50':'#2a3040';ctx.fillRect(sx-18,y-78,36,52);
- ctx.fillStyle='#d9a441';ctx.beginPath();ctx.moveTo(sx-30,y-84);ctx.lineTo(sx,y-108);ctx.lineTo(sx+30,y-84);ctx.fill();ctx.fillStyle='#5ad1c6';ctx.fillRect(sx+30,y-50,6,30);ctx.fillStyle='#c8423a';ctx.fillRect(sx+28,y-56,10,8);
+function lampGlow(x,y){if(!P)return;const lit=!!P.lamp,fl=!lit&&colossusDone();if(!lit&&!fl)return;const a=lit?.85+.1*Math.sin(T*3):Math.sin(T*9)>.55?.6:Math.sin(T*23)>.8?.3:0;if(a<=0)return;
+ ctx.save();ctx.globalAlpha=a*.35;const g=ctx.createRadialGradient(x,y,4,x,y,lit?70:45);g.addColorStop(0,'#fff2a8');g.addColorStop(1,'rgba(255,210,90,0)');ctx.fillStyle=g;ctx.fillRect(x-80,y-80,160,160);
+ ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.55;ctx.fillStyle='#c98a2a';ctx.fillRect(x-30,y-16,60,32);ctx.globalAlpha=a*.7;ctx.fillStyle='#d9b060';ctx.fillRect(x-8,y-10,16,20);ctx.restore()}
+function drawLamp(sx,y){ctx.save();const lit=!!P.lamp,col=colossusDone();if(IMG.obj_lamp){const on=lit||col&&!(Math.sin(T*9)>.85||Math.sin(T*23)>.93);fr('obj_lamp',on?1:0,sx,y,1);ctx.fillStyle='#5ad1c6';ctx.fillRect(sx+34,y-44,6,30);ctx.fillStyle='#c8423a';ctx.fillRect(sx+32,y-50,10,8)}else{ctx.fillStyle='#3a3a4a';ctx.fillRect(sx-30,y-14,60,14);ctx.fillStyle='#d9a441';ctx.fillRect(sx-24,y-84,48,70);ctx.fillStyle=lit?'#fff6b0':col&&Math.sin(T*9)>.6?'#a08a50':'#2a3040';ctx.fillRect(sx-18,y-78,36,52);
+ ctx.fillStyle='#d9a441';ctx.beginPath();ctx.moveTo(sx-30,y-84);ctx.lineTo(sx,y-108);ctx.lineTo(sx+30,y-84);ctx.fill();ctx.fillStyle='#5ad1c6';ctx.fillRect(sx+30,y-50,6,30);ctx.fillStyle='#c8423a';ctx.fillRect(sx+28,y-56,10,8)}
  if(lit){const a=T*.8;ctx.globalAlpha=.25+.08*Math.sin(T*3);ctx.fillStyle='#fff6b0';ctx.beginPath();ctx.moveTo(sx,y-52);ctx.lineTo(sx+Math.cos(a)*900,y-52+Math.sin(a)*120-60);ctx.lineTo(sx+Math.cos(a)*900,y-52+Math.sin(a)*120+60);ctx.fill();ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(sx,y-52,46,0,7);ctx.fill()}ctx.restore()}
 function drawMobFx(m,sx,sy){ctx.save();
  if(m.guardT>0){ctx.strokeStyle='#ffe9a8';ctx.lineWidth=4;ctx.globalAlpha=.7+.2*Math.sin(T*14);ctx.beginPath();const cx=sx+m.dir*m.w*.45;ctx.arc(cx,sy-m.h/2,m.h*.6,m.dir>0?-1.1:Math.PI-1.1+0,m.dir>0?1.1:Math.PI+1.1);ctx.stroke()}
  if(m.ai==='gull'&&m.st==='cry'){ctx.globalAlpha=.55+.3*Math.sin(T*20);ctx.strokeStyle='#ff5a5a';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(sx,sy-m.h/2);ctx.lineTo(m.tx-cam,m.ty);ctx.stroke();ctx.setLineDash([])}
- if(m.ai==='jelly'){const c=m.st==='charge';if(c||m.chg>0){const f=c?1-m.sT/.9:1;ctx.globalAlpha=c?.18+.25*f:.35;ctx.fillStyle='#ffe45c';ctx.beginPath();ctx.arc(sx,sy-m.h/2,c?120*f:m.w*.8,0,7);ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#ffe45c';ctx.lineWidth=2;if(c){ctx.beginPath();ctx.arc(sx,sy-m.h/2,120,0,7);ctx.stroke()}}
-  ctx.globalAlpha=.9;ctx.strokeStyle='#ffe45c';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<4;k++){const yy=sy-m.h*.6+k*6;ctx.moveTo(sx-6,yy);ctx.lineTo(sx+(k%2?6:-2),yy+3)}ctx.stroke()}
+ if(m.ai==='jelly'){const c=m.st==='charge';if(c||m.chg>0){const f=c?1-m.sT/.9:1;ctx.globalAlpha=c?.18+.25*f:.35;ctx.fillStyle='#ffe45c';ctx.beginPath();ctx.arc(sx,sy-(MAN.jelly&&MAN.jelly.n>=3?38:m.h/2),c?120*f:m.w*.8,0,7);ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#ffe45c';ctx.lineWidth=2;if(c){ctx.beginPath();ctx.arc(sx,sy-m.h/2,120,0,7);ctx.stroke()}}
+  if(!(MAN.jelly&&MAN.jelly.n>=3)){ctx.globalAlpha=.9;ctx.strokeStyle='#ffe45c';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<4;k++){const yy=sy-m.h*.6+k*6;ctx.moveTo(sx-6,yy);ctx.lineTo(sx+(k%2?6:-2),yy+3)}ctx.stroke()}}
  if(m.type==='colossus'&&m.furn>0){const real=!!IMG.colossus_furnace,bx=sx+(real?(m.dir<0?-15:15):0),by=sy-(real?162:m.h*.42);
   if(!real){ctx.globalAlpha=.75+.25*Math.sin(T*16);ctx.fillStyle='#fff2a8';ctx.beginPath();ctx.arc(bx,by,24,0,7);ctx.fill()}
   ctx.globalAlpha=1;ctx.font='700 16px "Starbell","StarbellNum",monospace';ctx.textAlign='center';ctx.fillStyle='#1b1633';ctx.fillText('×2',bx+1,by-33);ctx.fillStyle='#ffd23f';ctx.fillText('×2',bx,by-34)}
@@ -1167,8 +1162,9 @@ function drawBg(zi){
 const z=ZONES[zi],sx0=z.x0-cam,sx1=z.x1-cam;if(sx1<0||sx0>W)return;const BGL=z.bg;
  ctx.save();ctx.beginPath();ctx.rect(Math.max(0,sx0),0,Math.min(W,sx1)-Math.max(0,sx0),H);ctx.clip();
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,z.sky[0]);g.addColorStop(1,z.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  if(BGL&&BGL.every(l=>IMG[l[0]])){for(const [k,f,lh] of BGL){const im=IMG[k],h=lh||H,bw=Math.round(im.width*h/im.height),y=lh?FLOOR+26-h:0,off=cam*f,i0=Math.floor(off/bw)-1;
-   for(let i=i0;i<i0+Math.ceil(W/bw)+3;i++){const bx=Math.round(i*bw-off);if(i&1){ctx.save();ctx.translate(bx+bw,0);ctx.scale(-1,1);ctx.drawImage(im,0,y,bw,h);ctx.restore()}else ctx.drawImage(im,bx,y,bw,h)}}
+  if(BGL&&BGL.every(l=>IMG[l[0]])){for(const [k,f,lh,dy] of BGL){const im=IMG[k],h=lh||H,bw=Math.round(im.width*h/im.height),y=(lh?FLOOR+26-h:0)+(dy||0),off=cam*f,i0=Math.floor(off/bw)-1;
+   for(let i=i0;i<i0+Math.ceil(W/bw)+3;i++){const bx=Math.round(i*bw-off);if(i&1){ctx.save();ctx.translate(bx+bw,0);ctx.scale(-1,1);ctx.drawImage(im,0,y,bw,h);if(dy>0)ctx.drawImage(im,0,0,im.width,1,0,0,bw,y);ctx.restore()}else{ctx.drawImage(im,bx,y,bw,h);if(dy>0)ctx.drawImage(im,0,0,im.width,1,bx,0,bw,y)}
+    if(k==='bg_light_far')lampGlow(i&1?bx+bw-1097:bx+1097,y+88)}}
   ctx.restore();return}
  const par=(f,sp,fn)=>{const off=cam*f;const i0=Math.floor((off+sx0*f-200)/sp);for(let i=i0;i<i0+Math.ceil(W/sp)+4;i++)fn(i*sp-off,i)};
  if(typeof z.fb==='string'){drawHarborBg(z,par);ctx.restore();return}
@@ -1196,8 +1192,10 @@ function drawPlat(){if(!artReady)return drawPlatOld();
   ctx.save();ctx.beginPath();ctx.rect(z.x0-cam,FLOOR-30,z.x1-z.x0,H);ctx.clip();
   const th=Math.round(48*top.height/top.width),fh=Math.round(48*fill.height/fill.width);for(let x=Math.floor(a/48)*48;x<b;x+=48){for(let y=FLOOR-4+th;y<H;y+=fh)ctx.drawImage(fill,x-cam,y,48,fh);ctx.drawImage(top,x-cam,FLOOR-4,48,th)}
   ctx.restore()}
- for(const p of PLAT){if(p.h>20||p.x+p.w<cam-40||p.x>cam+W+40)continue;const z=ZONES[Math.max(0,zoneAt(p.x))],k=z.tk[2],m=MAN[k],im=IMG[k];if(!im||!m){if(typeof z.fb==='string')codePlat(p,z);continue}const w=p.w+24,h=Math.min(m.fh*w/m.fw,z.ph||86);
+ for(const p of PLAT){if(p.h>20||p.x+p.w<cam-40||p.x>cam+W+40)continue;const z=ZONES[Math.max(0,zoneAt(p.x))],k=z.tk[2],m=MAN[k],im=IMG[k];if(!im||!m){if(typeof z.fb==='string')codePlat(p,z);continue}const w=p.w+24,pt=PTOP[k];if(pt!=null){const sc=w/m.fw;ctx.drawImage(im,0,0,m.fw,m.fh,p.x-12-cam,Math.round(p.y-pt*sc),w,Math.round(m.fh*sc));continue}const h=Math.min(m.fh*w/m.fw,z.ph||86);
   ctx.drawImage(im,0,0,m.fw,m.fh,p.x-12-cam,p.y-8,w,h)}}
+/* platform art with decoration above the walk line (chains, railings): art rows above the line */
+const PTOP={p_wharf:0.0,p_docks:93.1,p_rig:0.0,p_light:34.8};
 function drawObjects(){if(!artReady)return;ctx.textAlign='center';ctx.font='600 16px "Starbell","StarbellNum",monospace';
  const lab=(t,x,y,hi)=>{if(x<-60||x>W+60)return;ctx.fillStyle=hi?'#f2c14e':'#1b1633cc';const w=ctx.measureText(t).width+14;x=clamp(x,w/2+4,W-w/2-4);ctx.fillRect(x-w/2,y-16,w,22);ctx.fillStyle=hi?'#1b1633':'#f6ecd2';ctx.fillText(t,x,y)};
  for(const o of MAPS[MAP].obj){const sx=o.x-cam;if(sx<-200||sx>W+200||(o.cond&&!o.cond()))continue;const gate=o.k==='warp'||o.k==='exit';
@@ -1219,7 +1217,7 @@ function colKey(m){const h=k=>IMG['colossus_'+k];
 function mobKey(m){const sk=MT[m.type].skin||m.type;if(m.type==='colossus')return colKey(m);switch(m.ai){
   case 'slime':{if(m.type==='frog')return [sk,!m.onG?2:m.tm<.25?1:0];if(m.type!=='slime')return [sk,!m.onG?2:m.tm<.25?1:0];const k=m.v?'slime_p':'slime_g';return [k,!m.onG?(m.v?1:2):m.tm<.25?(m.v?2:1):0]}
  case 'crab':return m.guardT>0?[sk+'_wind',0]:m.st==='wind'?[sk+'_walk',1]:m.slamT>0?[sk+'_slam',0]:[sk+'_walk',Math.abs(m.vx)>1?m.wd/10:0];
- case 'gull':return m.st==='cry'||m.st==='dive'?[sk,IMG[sk]&&MAN[sk]&&MAN[sk].n>=4?3:0]:[sk,MAN[sk]&&MAN[sk].n>=4?[0,1,2,1][Math.floor(m.anim*9)%4]:m.anim*9];case 'jelly':return [sk,m.anim*(m.st==='charge'?14:4)];
+ case 'gull':return m.st==='cry'||m.st==='dive'?[sk,IMG[sk]&&MAN[sk]&&MAN[sk].n>=4?3:0]:[sk,MAN[sk]&&MAN[sk].n>=4?[0,1,2,1][Math.floor(m.anim*9)%4]:m.anim*9];case 'jelly':return MAN[sk]&&MAN[sk].n>=3?[sk,m.st==='charge'||m.chg>0?2:Math.floor(m.anim*1.6)%2]:[sk,m.anim*(m.st==='charge'?14:4)];
  case 'worm':return ['worm',m.anim*5];case 'bat':return m.dive>0&&IMG[sk+'_dive']?[sk+'_dive',0]:[sk,m.anim*9];
   case 'mimic':return [sk+(m.st==='disguise'&&RA(sk+'_disg')?'_disg':m.st==='lunge'?'_slam':m.st==='reveal'?'_wind':'_walk'),m.st==='walk'?m.wd/11:0];
   case 'mirror':{const c=m.sk;return m.atkA>0?[c+'_attack',(1-m.atkA/.3)*3]:Math.abs(m.vx)>1?[c+'_walk',m.wd/26]:[c+'_idle',m.anim*2.2]}
@@ -1243,7 +1241,7 @@ function drawMob(m){
   ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(sx,m.fly?FLOOR:sy,m.w/2,4,0,0,7);ctx.fill();
   const jx=m.st==='wind'||m.st==='prep'?Math.sin(T*60)*2:0,ek=m.elite?eliteKey(k,m.elite):k,es=(m.ai==='mirror'?.5:m.elite?sc*1.15:sc)*(m.mini?.62:1)*(m.kid?.75:1),ek2=m.ai==='mirror'?eliteKey(k,'shadow'):ek;
    if(!RA('mimic_disg')&&(m.st==='disguise'||m.st==='reveal')){ctx.save();ctx.fillStyle='#1a1030';ctx.fillRect(sx-40,sy-m.h-30,80,m.h+30);ctx.strokeStyle='#c9a060';ctx.lineWidth=6;ctx.strokeRect(sx-40,sy-m.h-30,80,m.h+30);ctx.restore()}
-   const ph=MT[m.type].phase&&!(m.dive>0)&&(m.dcd||9)>.6;if(ph)ctx.globalAlpha=.35;if(m.elite==='shiny'){ctx.save();ctx.globalAlpha=.35+.2*Math.sin(T*6);ctx.fillStyle='#ffe680';ctx.beginPath();ctx.ellipse(sx,sy-m.h/2,m.w*.9,m.h*.75,0,0,7);ctx.fill();ctx.restore();if(Math.random()<.15)fx.push({k:'p',x:m.x+rnd(-20,20),y:m.y-rnd(0,m.h),vx:0,vy:-40,life:.6,max:.6,c:'#fff6b0',s:3})}XF=null;const cb=m.ai==='crab'&&Math.abs(m.vx)>1&&!(m.guardT>0)?-Math.round(Math.abs(Math.sin(m.wd/6))*2):0;fr(ek2,i,sx+jx,sy+(m.fly?0:2)+cb,es,fl);ctx.globalAlpha=1;if(m.st==='reveal'&&!RA('mimic_disg')){ctx.fillStyle='#ff3030';ctx.fillRect(sx-14,sy-m.h*.78,8,6);ctx.fillRect(sx+6,sy-m.h*.78,8,6)}if(m.flash>0){ctx.globalAlpha=.7;fr(k,i,sx+jx,sy+(m.fly?0:2)+cb,es,fl,1);ctx.globalAlpha=1}
+   const ph=MT[m.type].phase&&!(m.dive>0)&&(m.dcd||9)>.6;if(ph)ctx.globalAlpha=.35;if(m.elite==='shiny'){ctx.save();ctx.globalAlpha=.35+.2*Math.sin(T*6);ctx.fillStyle='#ffe680';ctx.beginPath();ctx.ellipse(sx,sy-m.h/2,m.w*.9,m.h*.75,0,0,7);ctx.fill();ctx.restore();if(Math.random()<.15)fx.push({k:'p',x:m.x+rnd(-20,20),y:m.y-rnd(0,m.h),vx:0,vy:-40,life:.6,max:.6,c:'#fff6b0',s:3})}XF=m.ai==='jelly'&&m.st!=='charge'&&!(m.chg>0)?{sx:1-.035*Math.sin(m.anim*3.2),sy:1+.045*Math.sin(m.anim*3.2)}:null;const cb=m.ai==='crab'&&Math.abs(m.vx)>1&&!(m.guardT>0)?-Math.round(Math.abs(Math.sin(m.wd/6))*2):0;fr(ek2,i,sx+jx,sy+(m.fly?0:2)+cb,es,fl);ctx.globalAlpha=1;if(m.st==='reveal'&&!RA('mimic_disg')){ctx.fillStyle='#ff3030';ctx.fillRect(sx-14,sy-m.h*.78,8,6);ctx.fillRect(sx+6,sy-m.h*.78,8,6)}if(m.flash>0){ctx.globalAlpha=.7;fr(k,i,sx+jx,sy+(m.fly?0:2)+cb,es,fl,1);ctx.globalAlpha=1}
   XF=null;drawMobFx(m,sx,sy);drawMobUi(m,sx,sy);return}
  const set=MS[m.type][m.v]||MS[m.type][0];let img=set[0];if(m.type==='bat')img=set[Math.floor(m.anim*8)%2];
  const sx=m.x-cam,sy=m.y;let bob=m.type==='slime'&&m.onG?Math.sin(m.anim*6)*1.5:0;
@@ -1330,8 +1328,8 @@ function drawQArrow(){if(!SET.qarrow||P.deadT>0)return;const t=qTarget();if(!t)r
 function hud(){
  const c=CL[P.cls],HX=Math.round((HUDL.w+24+W)/2);drawQArrow();
  hudPanel();
- const HY=Math.round(8+HUDL.h+4),HW=Math.round(HUDL.w);ctx.font='14px "Starbell","StarbellNum",monospace';ctx.textAlign='left';ctx.fillStyle='#1b1633c0';ctx.fillRect(8,HY,HW,22);{let hx=16;const ht=(t,c)=>{ctx.fillStyle=c;ctx.fillText(t,hx,HY+16);hx+=ctx.measureText(t).width+12};ht(P.gold.toLocaleString('en')+'g','#f2c14e');ht(P.pots+' pot','#ff9fb4');ht((P.eths||0)+' eth','#9fd0ff');if(P.pts)ht('+'+P.pts+' stat pts','#7dff9a')}
- {const q=curQ(),[qa,qb]=qProg(),rd=qa>=qb;ctx.fillStyle='#1b1633c0';ctx.fillRect(8,HY+24,HW,24);ctx.fillStyle=rd?'#7dff9a':'#f6ecd2';ctx.font='15px "Starbell","StarbellNum",monospace';ctx.fillText((rd?'✓ ':'Quest: ')+q.t+'  '+qa+'/'+qb+(rd?' · claim in Quests':''),16,HY+41)}
+ const HY=Math.round(8+HUDL.h+4),HW=Math.round(HUDL.w);ctx.font='14px "Starbell","StarbellNum",monospace';ctx.textAlign='left';{const gl=[[P.gold.toLocaleString('en')+'g','#f2c14e'],[P.pots+' pot','#ff9fb4'],[(P.eths||0)+' eth','#9fd0ff']];if(P.pts)gl.push(['+'+P.pts+' stat pts','#7dff9a']);const gw=gl.reduce((a,[t])=>a+ctx.measureText(t).width+12,0)+4;ctx.fillStyle='#1b1633c0';ctx.fillRect(8,HY,Math.max(HW,Math.ceil(gw)),22);let hx=16;for(const [t,c] of gl){ctx.fillStyle=c;ctx.fillText(t,hx,HY+16);hx+=ctx.measureText(t).width+12}}
+ {const q=curQ(),[qa,qb]=qProg(),rd=qa>=qb;ctx.font='15px "Starbell","StarbellNum",monospace';const qt=(rd?'✓ ':'Quest: ')+q.t+'  '+qa+'/'+qb+(rd?' · claim in Quests':'');ctx.fillStyle='#1b1633c0';ctx.fillRect(8,HY+24,Math.max(HW,Math.ceil(ctx.measureText(qt).width+16)),24);ctx.fillStyle=rd?'#7dff9a':'#f6ecd2';ctx.fillText(qt,16,HY+41)}
  if(MAP===AR()&&(RUSH.active||RUSH.done)){const w=RW[Math.min(RUSH.wave,RW.length)-1];ctx.textAlign='center';ctx.fillStyle='#1b1633d0';ctx.fillRect(HX-190,166,380,46);ctx.strokeStyle='#f2c14e';ctx.lineWidth=2;ctx.strokeRect(HX-190,166,380,46);
   ctx.font='600 17px "Starbell","StarbellNum",monospace';ctx.fillStyle='#ffd23f';ctx.fillText('Boss Rush · '+RT[RUSH.tier].n+' · '+fmtT(RUSH.t),HX,185);ctx.font='15px "Starbell","StarbellNum",monospace';ctx.fillStyle='#f6ecd2';
   ctx.fillText(RUSH.done?'Cleared!':w?'Wave '+RUSH.wave+'/'+RW.length+' · '+w.name+' · '+mobs.filter(m=>m.rush&&!m.dead).length+' left':RUSH.next>0?'Get ready… '+Math.ceil(RUSH.next):'',HX,204);ctx.textAlign='left'}

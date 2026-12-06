@@ -894,6 +894,7 @@ Grand Bellwarden · Lv 47   ← class/title + level (gold trim after Thesis)
 [SP bar]
 [EXP bar]
 ```
+- **No portrait (Dec 2026):** the round character portrait was removed from the info panel and the panel closed up (frame 136×66 instead of 178×66, same scale). The gold/potion and quest lines below stretch to fit their text when it is wider than the panel.
 - **Nameplate:** the name floats above the character in small white text with a dark outline; a worn «Title» sits under it (titles already show there today).
 - **Also show the name** in save slots, the Playtest Report code (`name=…`), dialogue where NPCs address you ("Welcome back, Mira!" in Lumen/Quillon/Wren lines where it fits) and the Thesis scene ("Congratulations, Professor Quill!" uses the surname or the full name).
 - **Rename:** Settings → Rename. First rename free, after that **10,000 gold** each.
