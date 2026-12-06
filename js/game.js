@@ -168,10 +168,10 @@ const MAPS=[
   {name:'The Sealed Vault',x0:0,x1:1700,trial:1,mobs:[],cap:0,dlv:40,sky:['#0c0820','#3a1a5a'],gr:'#1a1030',top:'#8a4ad6',bg:[['bg_vlt_far',.06,0],['bg_vlt_mid',.22,285]],tk:['t_vlt_top','t_vlt_fill','p_vlt']}],
   plats:[[560,370,160],[1100,370,160]],obj:[{k:'texit',x:60,label:'Leave the trial'}]}
  ,{id:'harbor1',name:'Clocktide Harbor',w:6900,spawn:340,music:'field',dcap:9,shop:{name:"Ottilie's Tinkery",note:'Harbor gear is only sold here. Mind the blue lever.',tiers:[9,10],bulk:1,shard10:1},zones:[
-  {name:'Brassbell Wharf',x0:0,x1:1100,safe:1,fb:'wharf',sky:['#5ad1c6','#f3e7c9'],gr:'#6a4a2a',top:'#b8864a',bg:RA('bg_wharf_far')?[['bg_wharf_far',.12,0]]:null,tk:['t_wharf_top','t_wharf_fill','p_wharf']},
-  {name:'Cogwind Docks',x0:1100,x1:3300,mobs:['crab','gull','crab'],cap:14,dlv:42,fb:'docks',sky:['#3fb8b0','#d9f2ea'],gr:'#4a3420',top:'#8a6a44',bg:RA('bg_docks_far')?[['bg_docks_far',.12,0]]:null,tk:['t_docks_top','t_docks_fill','p_docks']},
-  {name:'Cloudsail Rigging',x0:3300,x1:5500,mobs:['gull','automaton','jelly'],cap:14,dlv:46,fb:'rig',gust:1,sky:['#7cd6ff','#f3e7c9'],gr:'#5a3a22',top:'#a87a4a',bg:RA('bg_rig_far')?[['bg_rig_far',.12,0]]:null,tk:['t_rig_top','t_rig_fill','p_rig']},
-  {name:'Stormglass Lighthouse',x0:5500,x1:6900,mobs:['jelly','automaton'],cap:5,dlv:48,fb:'light',storm:1,boss:'colossus',bx:6250,rec:'Boss area · recommended Lv 48+',sky:['#0f1630','#2f4468'],gr:'#2a3040',top:'#6a7890',bg:RA('bg_light_far')?[['bg_light_far',.06,0]]:null,tk:['t_light_top','t_light_fill','p_light']}],
+  {name:'Brassbell Wharf',x0:0,x1:1100,safe:1,fb:'wharf',sky:['#5ad1c6','#f3e7c9'],gr:'#6a4a2a',top:'#b8864a',bg:RA('bg_wharf_far')?[['bg_wharf_far',.12,0,37]]:null,tk:['t_wharf_top','t_wharf_fill','p_wharf']},
+  {name:'Cogwind Docks',x0:1100,x1:3300,mobs:['crab','gull','crab'],cap:14,dlv:42,fb:'docks',sky:['#3fb8b0','#d9f2ea'],gr:'#4a3420',top:'#8a6a44',bg:RA('bg_docks_far')?[['bg_docks_far',.12,0,52]]:null,tk:['t_docks_top','t_docks_fill','p_docks']},
+  {name:'Cloudsail Rigging',x0:3300,x1:5500,mobs:['gull','automaton','jelly'],cap:14,dlv:46,fb:'rig',gust:1,sky:['#7cd6ff','#f3e7c9'],gr:'#5a3a22',top:'#a87a4a',bg:RA('bg_rig_far')?[['bg_rig_far',.12,0,44]]:null,tk:['t_rig_top','t_rig_fill','p_rig']},
+  {name:'Stormglass Lighthouse',x0:5500,x1:6900,mobs:['jelly','automaton'],cap:5,dlv:48,fb:'light',storm:1,boss:'colossus',bx:6250,rec:'Boss area · recommended Lv 48+',sky:['#0f1630','#2f4468'],gr:'#2a3040',top:'#6a7890',bg:RA('bg_light_far')?[['bg_light_far',.06,0,90]]:null,tk:['t_light_top','t_light_fill','p_light']}],
   plats:[[1250,385,160],[1520,315,150],[1800,385,180],[2100,320,160],[2400,390,190],[2700,320,150],[3000,385,170],
    [3420,385,170],[3570,300,150],[3440,215,150],[3590,130,150],[3750,150,290],
    [3900,385,170],[4050,300,150],[3920,215,150],[4070,130,150],[4230,150,290],
@@ -871,6 +871,9 @@ function drawAirship(x,y){const b=Math.round(Math.sin(T*1.6)*3);y+=b;ctx.save();
  ctx.fillStyle='#f3e7c9';for(let k=0;k<4;k++){ctx.beginPath();ctx.arc(x-42+k*28,y-22,5,0,7);ctx.fill()}ctx.fillStyle='#d9a441';ctx.beginPath();ctx.moveTo(x+78,y-40);ctx.lineTo(x+104,y-50);ctx.lineTo(x+86,y-30);ctx.fill();
  ctx.fillStyle='#c8423a';ctx.fillRect(x+66,y-74,3,34);ctx.beginPath();ctx.moveTo(x+69,y-74);ctx.lineTo(x+92+Math.sin(T*4)*3,y-68);ctx.lineTo(x+69,y-62);ctx.fill();
  ctx.fillStyle='#8a6a44';ctx.fillRect(x-100,FLOOR-14-b*0,60,8);ctx.restore()}
+function lampGlow(x,y){if(!P)return;const lit=!!P.lamp,fl=!lit&&colossusDone();if(!lit&&!fl)return;const a=lit?.85+.1*Math.sin(T*3):Math.sin(T*9)>.55?.6:Math.sin(T*23)>.8?.3:0;if(a<=0)return;
+ ctx.save();ctx.globalAlpha=a*.35;const g=ctx.createRadialGradient(x,y,4,x,y,lit?70:45);g.addColorStop(0,'#fff2a8');g.addColorStop(1,'rgba(255,210,90,0)');ctx.fillStyle=g;ctx.fillRect(x-80,y-80,160,160);
+ ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.55;ctx.fillStyle='#c98a2a';ctx.fillRect(x-30,y-16,60,32);ctx.globalAlpha=a*.7;ctx.fillStyle='#d9b060';ctx.fillRect(x-8,y-10,16,20);ctx.restore()}
 function drawLamp(sx,y){ctx.save();const lit=!!P.lamp,col=colossusDone();ctx.fillStyle='#3a3a4a';ctx.fillRect(sx-30,y-14,60,14);ctx.fillStyle='#d9a441';ctx.fillRect(sx-24,y-84,48,70);ctx.fillStyle=lit?'#fff6b0':col&&Math.sin(T*9)>.6?'#a08a50':'#2a3040';ctx.fillRect(sx-18,y-78,36,52);
  ctx.fillStyle='#d9a441';ctx.beginPath();ctx.moveTo(sx-30,y-84);ctx.lineTo(sx,y-108);ctx.lineTo(sx+30,y-84);ctx.fill();ctx.fillStyle='#5ad1c6';ctx.fillRect(sx+30,y-50,6,30);ctx.fillStyle='#c8423a';ctx.fillRect(sx+28,y-56,10,8);
  if(lit){const a=T*.8;ctx.globalAlpha=.25+.08*Math.sin(T*3);ctx.fillStyle='#fff6b0';ctx.beginPath();ctx.moveTo(sx,y-52);ctx.lineTo(sx+Math.cos(a)*900,y-52+Math.sin(a)*120-60);ctx.lineTo(sx+Math.cos(a)*900,y-52+Math.sin(a)*120+60);ctx.fill();ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(sx,y-52,46,0,7);ctx.fill()}ctx.restore()}
@@ -1167,8 +1170,9 @@ function drawBg(zi){
 const z=ZONES[zi],sx0=z.x0-cam,sx1=z.x1-cam;if(sx1<0||sx0>W)return;const BGL=z.bg;
  ctx.save();ctx.beginPath();ctx.rect(Math.max(0,sx0),0,Math.min(W,sx1)-Math.max(0,sx0),H);ctx.clip();
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,z.sky[0]);g.addColorStop(1,z.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  if(BGL&&BGL.every(l=>IMG[l[0]])){for(const [k,f,lh] of BGL){const im=IMG[k],h=lh||H,bw=Math.round(im.width*h/im.height),y=lh?FLOOR+26-h:0,off=cam*f,i0=Math.floor(off/bw)-1;
-   for(let i=i0;i<i0+Math.ceil(W/bw)+3;i++){const bx=Math.round(i*bw-off);if(i&1){ctx.save();ctx.translate(bx+bw,0);ctx.scale(-1,1);ctx.drawImage(im,0,y,bw,h);ctx.restore()}else ctx.drawImage(im,bx,y,bw,h)}}
+  if(BGL&&BGL.every(l=>IMG[l[0]])){for(const [k,f,lh,dy] of BGL){const im=IMG[k],h=lh||H,bw=Math.round(im.width*h/im.height),y=(lh?FLOOR+26-h:0)+(dy||0),off=cam*f,i0=Math.floor(off/bw)-1;
+   for(let i=i0;i<i0+Math.ceil(W/bw)+3;i++){const bx=Math.round(i*bw-off);if(i&1){ctx.save();ctx.translate(bx+bw,0);ctx.scale(-1,1);ctx.drawImage(im,0,y,bw,h);if(dy>0)ctx.drawImage(im,0,0,im.width,1,0,0,bw,y);ctx.restore()}else{ctx.drawImage(im,bx,y,bw,h);if(dy>0)ctx.drawImage(im,0,0,im.width,1,bx,0,bw,y)}
+    if(k==='bg_light_far')lampGlow(i&1?bx+bw-1097:bx+1097,y+88)}}
   ctx.restore();return}
  const par=(f,sp,fn)=>{const off=cam*f;const i0=Math.floor((off+sx0*f-200)/sp);for(let i=i0;i<i0+Math.ceil(W/sp)+4;i++)fn(i*sp-off,i)};
  if(typeof z.fb==='string'){drawHarborBg(z,par);ctx.restore();return}
