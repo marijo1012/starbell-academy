@@ -4,6 +4,22 @@ Newest first. Written by Claude Code after each release (see CLAUDE.md). Release
 
 ---
 
+## 7 Dec 2026: Gear Crab + Kite Gull art (merge 64ba061; commit 381b80d)
+
+Replaces the recoloured Chalk Golem and whitened Quill Bat placeholders.
+
+| Key | Group | Frames | Used for |
+|---|---|---|---|
+| `crab_walk` | harbor1 | 2 | walk, with a 2 px scuttle bob in code; frame 2 also shows (with a shake) during the 0.45 s snap wind-up |
+| `crab_wind` | harbor1 | 1 | guard (claws raised), held for the whole 1.5 s frontal block |
+| `crab_slam` | harbor1 | 1 | claw snap |
+| `gull` | harbor1 | 4 | flap loop 1-2-3-2; frame 4 = dive, shown from the cry pause to the end of the dash |
+
+- Nearest-neighbour downscale to in-game size (crab ~52 px tall, gull ~53 px wide), stored lossless; steam puffs kept, pink tint neutralised.
+- Gull frames aligned on the beak; frame 3 kept at the sheet's larger size, so its wings reach lower.
+- `tools/add_art.py --lossless` added for small sprites.
+- **Deviation:** the snap wind-up no longer reuses the guard frame (it read as a block); it uses walk frame 2 with a shake.
+
 ## 7 Dec 2026: Brass Colossus art (merge 9cea5d3; commit 09f91dd)
 
 Section 5.3 art. Replaces the brass-Gargoyle placeholders.

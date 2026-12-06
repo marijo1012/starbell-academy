@@ -198,7 +198,7 @@ Paste the template from section 1, then the subject line below.
 
 Design in the Game Bible, sections 3.4 and 5.3–5.4. No size budget; follow the section 8 size guide.
 
-**Act 1 is live with placeholders (c757fed).** Art group: `harbor1` (Act 2 will be `harbor2`). Keys waiting for art: `crab_walk/_wind/_slam`, `gull`, `automaton_walk/_wind/_slam`, `jelly`, `npc_wren`, `npc_ottilie`, `pet_sparrow`, `kettle`, `ico_cog`, `bg_wharf_far`, `bg_docks_far`, `bg_rig_far`, `bg_light_far`, `t_{wharf,docks,rig,light}_top/_fill`, `p_{wharf,docks,rig,light}`, `ico_t9_*`, `ico_t10_*`. The *Starling* and the lamp are drawn in code and still need keys. Each one replaces its placeholder as soon as it is added with `tools/add_art.py`.
+**Act 1 is live with placeholders (c757fed).** Art group: `harbor1` (Act 2 will be `harbor2`). Keys waiting for art: `automaton_walk/_wind/_slam`, `jelly`, `npc_wren`, `npc_ottilie`, `pet_sparrow`, `kettle`, `ico_cog`, `bg_wharf_far`, `bg_docks_far`, `bg_rig_far`, `bg_light_far`, `t_{wharf,docks,rig,light}_top/_fill`, `p_{wharf,docks,rig,light}`, `ico_t9_*`, `ico_t10_*`. The *Starling* and the lamp are drawn in code and still need keys. Each one replaces its placeholder as soon as it is added with `tools/add_art.py`.
 Add the matching line to every Region 4 prompt:
 - **Act 1:** *"Floating sky-port above a sea of clouds, airships and brass clockwork, bright teal and brass palette."* (Lighthouse: *"stormy night, rain, navy and lightning-yellow palette."*)
 - **Act 2:** *"Glowing world beneath a sea of clouds, coral and shipwrecks, deep indigo with coral pink and bioluminescent cyan."*
@@ -208,7 +208,7 @@ Add the matching line to every Region 4 prompt:
 *Act 1 (needed first)*
 1. ✅ **Brass Colossus**, sheet 1: idle 2, walk 2, piston wind-up, punch (7 Dec)
 2. ✅ **Brass Colossus**, sheet 2: steam-vent stomp, overcharge (coils crackling), furnace open, hurt (7 Dec)
-3. **Gear Crab + Kite Gull** (one row each)
+3. ✅ **Gear Crab + Kite Gull** (one row each) (7 Dec)
 4. **Rusted Automaton + Storm Jelly** (one row each)
 5. **Captain Wren + Ottilie** (one row each)
 6. **Brassbell Wharf** far background
