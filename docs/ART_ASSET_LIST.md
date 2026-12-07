@@ -198,7 +198,7 @@ Paste the template from section 1, then the subject line below.
 
 Design in the Game Bible, sections 3.4 and 5.3–5.4. No size budget; follow the section 8 size guide.
 
-**Act 1 art is complete (be47995).** Art group: `harbor1` (Act 2 will be `harbor2`); the Clockwork Sparrow, `ico_cog` and the tier 9/10 icons are in `core` because they show up in every region. Still wanted for Act 1: the Cloud Pearl icon.
+**Act 1 art is complete (be47995).** Art group: `harbor1` (Act 2 will be `harbor2`); the Clockwork Sparrow, `ico_cog` and the tier 9/10 icons are in `core` because they show up in every region. The Cloud Pearl icon (`ico_pearl`, harbor1) is in too; nothing is drawn with it until Act 2's quest 38.
 Add the matching line to every Region 4 prompt:
 - **Act 1:** *"Floating sky-port above a sea of clouds, airships and brass clockwork, bright teal and brass palette."* (Lighthouse: *"stormy night, rain, navy and lightning-yellow palette."*)
 - **Act 2:** *"Glowing world beneath a sea of clouds, coral and shipwrecks, deep indigo with coral pink and bioluminescent cyan."*
@@ -268,7 +268,7 @@ Huge deep-sea kraken, barnacled teal skin, glowing yellow eyes, a black page stu
 - [ ] **Shell Spring**: giant open clamshell pool with a glowing pearl (heals) · 3-frame shimmer loop
 - [ ] **Storm anchor**: big iron anchor with a glowing rune, 2 frames (floating loose / planted and glowing)
 - [ ] **Bubble lift**: large shimmering bubble · 2 frames (float, pop)
-- [ ] **Brass Cog** and **Cloud Pearl** item icons · Brass Cog ✅ (`ico_cog`, be47995); Cloud Pearl still wanted
+- [ ] **Brass Cog** and **Cloud Pearl** item icons · Brass Cog ✅ (`ico_cog`, be47995); Cloud Pearl ✅ (`ico_pearl`, harbor1)
 
 ### 4b.7 Backgrounds (far 540 tall, up to ~3,000 px wide · mid optional with empty sky)
 *Act 1*

@@ -4,6 +4,15 @@ Newest first. Written by Claude Code after each release (see CLAUDE.md). Release
 
 ---
 
+## 7 Dec 2026: Cloud Pearl icon
+
+| Key | Group | Frames | Used for |
+|---|---|---|---|
+| `ico_pearl` | harbor1 | 1 | Cloud Pearl item icon (64×64, lossless) |
+
+- Art only: nothing in the game drops or shows Cloud Pearls yet (quest 38 *Lost at Sea* is Act 2, `PLANNED`).
+- **Design side:** Act 1 art is now complete.
+
 ## 7 Dec 2026: Harbor Act 1 art complete + HUD without portrait (merge be47995)
 
 Section 19 (Region 4 Act 1) art, plus section 18.1 HUD change. Commits 4dcad8f, 528ac11, 65a8e00, f549645, b4047ea, a7c073b. All placeholders for Act 1 are now replaced.
