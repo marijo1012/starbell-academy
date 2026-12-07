@@ -4,7 +4,7 @@ Newest first. Written by Claude Code after each release (see CLAUDE.md). Release
 
 ---
 
-## 7 Dec 2026: Cloud Pearl icon
+## 7 Dec 2026: Cloud Pearl icon (merge 281be2f)
 
 | Key | Group | Frames | Used for |
 |---|---|---|---|
